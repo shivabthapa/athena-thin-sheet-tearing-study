@@ -12,4 +12,4 @@ The manifest is `data/runs.json`; compact run data are in `assets/data/`. The re
 
 The clean movies can be rendered from native ATHDF data using `python research_dashboard/scripts/render_clean_comparisons.py Q1 Q2 ... Q7 Q10` in the project environment. The renderer reuses the audited field reader and `Az` reconstruction from `scripts/render_notebook_8panel.py`. Q6/Q10 stacked panels retain the full-domain physical aspect. After rendering, update the manifest and asset checksums, then run `python research_dashboard/scripts/check_site.py` and the FFmpeg checks documented in the report.
 
-GitHub Pages deployment is not complete; see `DEPLOYMENT.md` for the verified tool/credential blocker and publish steps.
+The public GitHub Pages site is available at <https://shivabthapa.github.io/athena-thin-sheet-tearing-study/>. Deployment configuration and update steps are documented in `DEPLOYMENT.md`.
