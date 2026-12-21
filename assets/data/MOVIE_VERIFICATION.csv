@@ -1,0 +1,23 @@
+run,movie_type,file,frames,duration_s,width,height,fps,bytes,verification
+Q1,clean_comparison,Q1_Jz_Vy_clean.mp4,251,41.833333,1920,870,6/1,6492062,PASS full-stream decode
+Q1,legacy_side_by_side,Q1_Jz_Vy_side_by_side.mp4,251,41.833333,1040,492,6/1,1986427,PASS full-stream decode
+Q1,legacy_8panel,Q1_thin_sheet_8panel_flux.mp4,251,41.833333,1296,1890,6/1,8979159,PASS full-stream decode
+Q2,clean_comparison,Q2_Jz_Vy_clean.mp4,251,41.833333,1920,870,6/1,6679216,PASS full-stream decode
+Q2,legacy_side_by_side,Q2_Jz_Vy_side_by_side.mp4,251,41.833333,1040,492,6/1,1992897,PASS full-stream decode
+Q2,legacy_8panel,Q2_thin_sheet_noise_8panel_flux.mp4,251,41.833333,1296,1890,6/1,9031733,PASS full-stream decode
+Q3,clean_comparison,Q3_Jz_Vy_clean.mp4,108,18.000000,1920,870,6/1,4096465,PASS full-stream decode
+Q3,legacy_side_by_side,Q3_Jz_Vy_side_by_side.mp4,108,18.000000,1040,492,6/1,706251,PASS full-stream decode
+Q3,legacy_8panel,Q3_driven_SP_8panel.mp4,108,18.000000,1296,1890,6/1,3587408,PASS full-stream decode
+Q4,clean_comparison,Q4_Jz_Vy_clean.mp4,251,41.833333,1920,870,6/1,6946146,PASS full-stream decode
+Q4,legacy_side_by_side,Q4_Jz_Vy_side_by_side.mp4,251,41.833333,1040,492,6/1,2327383,PASS full-stream decode
+Q4,legacy_8panel,Q4_stronger_seed_8panel_flux.mp4,251,41.833333,1296,1890,6/1,9976902,PASS full-stream decode
+Q5,clean_comparison,Q5_Jz_Vy_clean.mp4,251,41.833333,1920,870,6/1,6912632,PASS full-stream decode
+Q5,legacy_side_by_side,Q5_Jz_Vy_side_by_side.mp4,251,41.833333,1040,492,6/1,2261606,PASS full-stream decode
+Q5,legacy_8panel,Q5_thinner_sheet_8panel_flux.mp4,251,41.833333,1296,1890,6/1,9742567,PASS full-stream decode
+Q6,clean_comparison,Q6_Jz_Vy_clean.mp4,501,83.500000,1920,1200,6/1,24126118,PASS full-stream decode
+Q6,legacy_side_by_side,Q6_Jz_Vy_side_by_side.mp4,501,83.500000,1920,316,6/1,6360815,PASS full-stream decode
+Q6,legacy_8panel,Q6_large_domain_8panel_flux.mp4,501,83.500000,2430,1296,6/1,26965882,PASS full-stream decode
+Q7,clean_comparison,Q7_Jz_Vy_clean.mp4,476,79.333333,1920,870,6/1,26303397,PASS full-stream decode
+Q7,legacy_side_by_side,Q7_Jz_Vy_side_by_side.mp4,215,35.833333,1040,492,6/1,2410777,PASS full-stream decode
+Q7,legacy_8panel,Q7_low_eta_8panel_flux_partial.mp4,215,35.834635,1296,1890,6/1,10159244,PASS full-stream decode
+Q10,clean_comparison,Q10_Jz_Vy_clean.mp4,201,33.5,1920,1200,6/1,10998430,PASS full-stream decode; native coverage t=0–50

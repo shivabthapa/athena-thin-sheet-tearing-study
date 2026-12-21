@@ -1,0 +1,479 @@
+{
+  "evidence_cut": "2026-12-21 scheduler/native output refresh; Q10 production analysis completed",
+  "overall": [
+    {
+      "label": "Q1–Q6 production",
+      "status": "complete",
+      "text": "Verified through stated limits; Q3 has a shorter valid interval."
+    },
+    {
+      "label": "Q7 production",
+      "status": "stopped short",
+      "text": "Q7 job 11445287 exited 0 after hitting the 24-hour wall limit at native t=47.50 (476 fields), below target t=50; finalizer 11417331 remains RUNNING."
+    },
+    {
+      "label": "Q8–Q11 follow-ups",
+      "status": "mixed",
+      "text": "Q8/Q9/Q11 have validation-only outputs; Q8/Q11 production held for resolution and Q9 production not submitted. Q10 production 11446368 completed through t=50; native comparison against Q6 is complete."
+    }
+  ],
+  "runs": [
+    {
+      "id": "Q1",
+      "name": "5% seed · uniform η baseline",
+      "parent": "D3 force-free sheet",
+      "domain": "2 × 2",
+      "grid": "512 × 512 × 1",
+      "delta0": "0.04",
+      "seed": "5% sampled |δB|/B₀; single mode",
+      "eta": "0.001 uniform",
+      "S": "1,000 nominal",
+      "noise": "none",
+      "status": "complete · t=25",
+      "summary": "The magnetic-width proxy grows 0.0243 → 0.0600 and peak sheet |Jz| falls 24.88 → 8.65. One late closed-flux region is present; sustained linear tearing and an SP layer are not established.",
+      "detail": "Reference case for Q2, Q4, and Q5. The imposed seed contains an initial X-type distortion; its presence is not a tearing-onset criterion.",
+      "color": "#244f78",
+      "badge": "complete"
+    },
+    {
+      "id": "Q2",
+      "name": "Q1 + continuous weak white noise",
+      "parent": "Q1",
+      "domain": "2 × 2",
+      "grid": "512 × 512 × 1",
+      "delta0": "0.04",
+      "seed": "same as Q1",
+      "eta": "0.001 uniform",
+      "S": "1,000 nominal",
+      "noise": "ε = 10⁻⁴; seed 20261201",
+      "status": "complete · t=25",
+      "summary": "Q2 closely follows Q1. Audited quadratic noise input through t=25 is 3.38×10⁻⁷, about 1.4×10⁻⁷ of initial total energy. No sustained exponential tearing interval is resolved.",
+      "detail": "The source applies one counter-based Euler–Maruyama momentum kick per completed VL2 step and adds the exact kinetic-energy change. Noise does not materially change the global width history at this amplitude.",
+      "color": "#397f78",
+      "badge": "complete"
+    },
+    {
+      "id": "Q3",
+      "name": "Driven inflow · invalid test",
+      "parent": "separate driven-boundary experiment",
+      "domain": "2 × 2",
+      "grid": "1024 × 1024 × 1",
+      "delta0": "0.04",
+      "seed": "1%",
+      "eta": "0.001 uniform",
+      "S": "1,000 nominal",
+      "noise": "none",
+      "status": "invalid beyond t=10.700",
+      "summary": "The boundary-driven case develops a boundary-localized numerical collapse. Only finite output through t=10.700003 is retained; states after ≈10.72 are excluded.",
+      "detail": "This is not evidence for or against a physical SP layer. The implementation and driving test are documented, but Q3 is excluded from quantitative physical conclusions.",
+      "color": "#b94d57",
+      "badge": "invalid"
+    },
+    {
+      "id": "Q4",
+      "name": "10% seed · stronger perturbation",
+      "parent": "Q1",
+      "domain": "2 × 2",
+      "grid": "512 × 512 × 1",
+      "delta0": "0.04",
+      "seed": "10% sampled |δB|/B₀; single mode",
+      "eta": "0.001 uniform",
+      "S": "1,000 nominal",
+      "noise": "none",
+      "status": "complete · t=25",
+      "summary": "Q4 shows a closed island by the t≈10 topology sample and larger enclosed flux than Q1. The sheet still broadens; the seed-driven response does not establish a linear tearing phase.",
+      "detail": "Isolates seed amplitude relative to Q1. Its finite perturbation introduces a force transient, so early motion is not spontaneous instability of an exact perturbed equilibrium.",
+      "color": "#d17a3c",
+      "badge": "complete"
+    },
+    {
+      "id": "Q5",
+      "name": "5% seed · thinner initial sheet",
+      "parent": "Q1",
+      "domain": "2 × 2",
+      "grid": "1024 × 1024 × 1",
+      "delta0": "0.02",
+      "seed": "5% sampled |δB|/B₀; coefficient renormalized",
+      "eta": "0.001 uniform",
+      "S": "1,000 nominal",
+      "noise": "none",
+      "status": "complete · t=25",
+      "summary": "The initial peak current is about twice Q1, but the sheet rapidly broadens toward a similar late width. One closed-flux structure is detected; sustained tearing/SP behavior is not established.",
+      "detail": "Resolution doubles so the initial half-thickness remains 10.24 cells. This comparison is resolution-confounded, and early diffusion remains sensitive to the discretization.",
+      "color": "#7653a4",
+      "badge": "complete"
+    },
+    {
+      "id": "Q6",
+      "name": "4× outflow domain",
+      "parent": "Q4",
+      "domain": "2 × 8",
+      "grid": "512 × 2048 × 1",
+      "delta0": "0.04",
+      "seed": "10%; wavelength 8; single m=1",
+      "eta": "0.001 uniform",
+      "S": "4,000 nominal",
+      "noise": "none",
+      "status": "complete · t=50",
+      "summary": "The global current-HWHM proxy grows 0.043 → 0.320 and peak |Jz| falls about 78%. One closed island grows after t≈33.5; late m=1 growth is coherent but interval-dependent. No persistent secondary chain.",
+      "detail": "At the brief most-elongated interval, measured local S≈3,808, thickness 0.1289 versus SP reference 0.0646, aspect ratio 30.9 versus √S≈61.7, sampled inflow below SP, and central outflow weak. It is not a quantitatively established SP layer.",
+      "color": "#277c83",
+      "badge": "complete"
+    },
+    {
+      "id": "Q7",
+      "name": "10× lower resistivity · high resolution",
+      "parent": "Q4",
+      "domain": "2 × 2",
+      "grid": "2048 × 2048 × 1",
+      "delta0": "0.04",
+      "seed": "10%; single mode",
+      "eta": "0.0001 uniform",
+      "S": "10,000 nominal",
+      "noise": "none",
+      "status": "production stopped at wall limit · native t=47.50; 476 fields",
+      "summary": "Job 11445287 exited Slurm COMPLETED/0:0 after the 24-hour wall-time limit; the native HST and fields stop at t=47.50, short of requested t=50. The finalizer 11417331 remains RUNNING.",
+      "detail": "A final checkpoint is present. Detailed modal/topology diagnostics remain frozen at t=28.8; no Q7 t=50 result is claimed.",
+      "color": "#b64f5a",
+      "badge": "warning"
+    },
+    {
+      "id": "Q8",
+      "name": "Lower η + half-strength seed",
+      "parent": "Q6",
+      "domain": "2 × 8",
+      "grid": "512 × 2048 × 1",
+      "delta0": "0.04",
+      "seed": "5%; coefficient halved",
+      "eta": "0.0001 uniform",
+      "S": "40,000 nominal",
+      "noise": "none",
+      "status": "validation passed · t=0.05; production held",
+      "summary": "Validation job 11446273 completed (2 snapshots, t=0–0.05): finite fields, positive density/pressure, uniform η=10⁻⁴, max |div B|=4.51×10⁻¹³, sampled seed 4.993%. Production is held because nominal SP width is 5.12 cells and seed/η change together.",
+      "detail": "Validation only; there is no production evolution, tearing measurement, or production movie.",
+      "color": "#6e5a91",
+      "badge": "held"
+    },
+    {
+      "id": "Q9",
+      "name": "2× longer outflow domain",
+      "parent": "Q6",
+      "domain": "2 × 16",
+      "grid": "512 × 4096 × 1",
+      "delta0": "0.04",
+      "seed": "10%; wavelength 16; coefficient halved to preserve amplitude",
+      "eta": "0.001 uniform",
+      "S": "8,000 nominal",
+      "noise": "none",
+      "status": "validation passed · t=0.05; no production",
+      "summary": "Validation job 11446274 completed at t=0.05 (2 fields, 512×4096), with uniform eta=0.001, sampled seed 0.099859, positive rho/p, and max |div B|=4.58e-13. Production has not been submitted.",
+      "detail": "The doubled outflow domain preserves the grid spacing. This is validation only, not a tearing or reconnection result.",
+      "color": "#21806c",
+      "badge": "held"
+    },
+    {
+      "id": "Q10",
+      "name": "Q6 + weak continuous noise",
+      "parent": "Q6",
+      "domain": "2 × 8",
+      "grid": "512 × 2048 × 1",
+      "delta0": "0.04",
+      "seed": "10%; same as Q6",
+      "eta": "0.001 uniform",
+      "S": "4,000 nominal",
+      "noise": "ε = 10⁻⁴; seed 20261201; log stride 100",
+      "status": "production complete · t=50; 201 fields",
+      "summary": "The Q6-matched weak-noise run broadens almost identically to Q6: final magnetic-width proxy 0.36686 vs 0.36662, current HWHM 0.32031 in both, and peak |Jz| 5.5568 vs 5.4245. One primary closed-flux structure appears near t=33.5; no sustained exponential interval or secondary plasmoid chain is established.",
+      "detail": "Epsilon=1e-4, seed 20261201. Noise log: 18,912 rank records; component second moments 0.333344 and 0.333340; cumulative logged total-energy increment 4.56e-8 and Ito quadratic term 2.78e-8, respectively 4.98e-9 and 3.03e-9 of initial total energy. These logged totals are not identical because the exact kick energy also includes v·Δp.",
+      "color": "#46906f",
+      "badge": "complete"
+    },
+    {
+      "id": "Q11",
+      "name": "Half-thickness initial sheet",
+      "parent": "Q6",
+      "domain": "2 × 8",
+      "grid": "512 × 2048 × 1",
+      "delta0": "0.02",
+      "seed": "10%; coefficient halved to preserve field amplitude",
+      "eta": "0.001 uniform",
+      "S": "4,000 nominal",
+      "noise": "none",
+      "status": "validation passed · t=0.05; production held",
+      "summary": "Validation job 11446276 completed (2 snapshots, t=0–0.05): finite fields, positive density/pressure, uniform η=0.001, max |div B|=4.39×10⁻¹³, sampled seed 9.917%. Production is held because δ₀ spans only 5.12 cells.",
+      "detail": "Validation only; the prescribed mesh is marginal for the initial sheet and no production evolution or movie exists.",
+      "color": "#816c49",
+      "badge": "held"
+    }
+  ],
+  "findings": [
+    {
+      "tag": "OBSERVED · Q1/Q2/Q4/Q5",
+      "title": "The freely evolving sheet broadens",
+      "text": "Width proxies rise and peak current declines. Changing seed strength changes island visibility more clearly than it changes the broadening trend."
+    },
+    {
+      "tag": "OBSERVED · Q6",
+      "title": "A primary-scale mode grows late",
+      "text": "The face-integral m=1 signal becomes coherent and one large closed-flux region grows, but the sheet is already broadening and fit rates depend on the interval."
+    },
+    {
+      "tag": "LIMIT · Q6/Q7",
+      "title": "No secondary plasmoid chain is established",
+      "text": "Q6 fails simultaneous SP scaling checks; Q7 has one analyzed dominant island and a few-cell current-width proxy, not a resolved chain."
+    },
+    {
+      "tag": "MIXED STATUS · Q8–Q11",
+      "title": "Only Q10 has full follow-up production data",
+      "text": "Q8, Q9 and Q11 remain validation-only; Q8/Q11 were held for marginal resolution and Q9 production was not submitted. Q10 completed through t=50 and closely tracks Q6 broadening, with no validated secondary island chain."
+    }
+  ],
+  "media": [
+    {
+      "run": "Q1",
+      "title": "Q1 · 5% seed baseline",
+      "src": "assets/movies/Q1_Jz_Vy_clean.mp4",
+      "poster": "assets/previews/Q1_Jz_Vy_clean.png",
+      "coverage": "251 frames · t=0–25 code units · 6/1 display",
+      "note": "Native ATHDF render: Jz with reconstructed Az contours beside Vy; fixed scales.",
+      "source": "assets/movies/Q1_thin_sheet_8panel_flux.mp4"
+    },
+    {
+      "run": "Q2",
+      "title": "Q2 · weak white noise",
+      "src": "assets/movies/Q2_Jz_Vy_clean.mp4",
+      "poster": "assets/previews/Q2_Jz_Vy_clean.png",
+      "coverage": "251 frames · t=0–25 code units · 6/1 display",
+      "note": "Native ATHDF render: Jz with reconstructed Az contours beside Vy; fixed scales.",
+      "source": "assets/movies/Q2_thin_sheet_noise_8panel_flux.mp4"
+    },
+    {
+      "run": "Q3",
+      "title": "Q3 · finite valid interval",
+      "src": "assets/movies/Q3_Jz_Vy_clean.mp4",
+      "poster": "assets/previews/Q3_Jz_Vy_clean.png",
+      "coverage": "108 frames · t=0–10.7 code units · 6/1 display",
+      "note": "Finite valid native-field interval only; later nonfinite state is excluded.",
+      "source": "assets/movies/Q3_driven_SP_8panel.mp4"
+    },
+    {
+      "run": "Q4",
+      "title": "Q4 · stronger 10% seed",
+      "src": "assets/movies/Q4_Jz_Vy_clean.mp4",
+      "poster": "assets/previews/Q4_Jz_Vy_clean.png",
+      "coverage": "251 frames · t=0–25 code units · 6/1 display",
+      "note": "Native ATHDF render: Jz with reconstructed Az contours beside Vy; fixed scales.",
+      "source": "assets/movies/Q4_stronger_seed_8panel_flux.mp4"
+    },
+    {
+      "run": "Q5",
+      "title": "Q5 · thinner initial sheet",
+      "src": "assets/movies/Q5_Jz_Vy_clean.mp4",
+      "poster": "assets/previews/Q5_Jz_Vy_clean.png",
+      "coverage": "251 frames · t=0–25 code units · 6/1 display",
+      "note": "Native ATHDF render: Jz with reconstructed Az contours beside Vy; fixed scales.",
+      "source": "assets/movies/Q5_thinner_sheet_8panel_flux.mp4"
+    },
+    {
+      "run": "Q6",
+      "title": "Q6 · long outflow domain",
+      "src": "assets/movies/Q6_Jz_Vy_clean.mp4",
+      "poster": "assets/previews/Q6_Jz_Vy_clean.png",
+      "coverage": "501 frames · t=0–50 code units · 6/1 display",
+      "note": "Full 2×8 domain; stacked panels preserve the physical 4:1 y:x map aspect.",
+      "source": "assets/movies/Q6_large_domain_8panel_flux.mp4"
+    },
+    {
+      "run": "Q7",
+      "title": "Q7 · available native interval",
+      "src": "assets/movies/Q7_Jz_Vy_clean.mp4",
+      "poster": "assets/previews/Q7_Jz_Vy_clean.png",
+      "coverage": "476 frames · t=0–47.5 code units · 6/1 display",
+      "note": "Partial native-field interval through t=47.5; detailed diagnostics stop at t=28.8. Later frames show strong fine-scale structure and remain numerically unverified, so they are not evidence of a plasmoid chain.",
+      "source": "assets/movies/Q7_low_eta_8panel_flux_partial.mp4"
+    },
+    {
+      "run": "Q10",
+      "title": "Q10 · Q6 with weak continuous noise",
+      "src": "assets/movies/Q10_Jz_Vy_clean.mp4",
+      "poster": "assets/previews/Q10_Jz_Vy_clean.png",
+      "coverage": "201 native frames · t=0–50 code units · 6 fps",
+      "note": "Jz with reconstructed Az contours beside native Vy; stacked equal-aspect maps preserve the 4:1 domain ratio. Fixed scales matched to Q6."
+    }
+  ],
+  "figures": [
+    {
+      "title": "Q1/Q2 modes, flows, and energy budgets",
+      "src": "assets/figures/Q1_Q2_modes_flows_conservation.png",
+      "pdf": "assets/figures/Q1_Q2_modes_flows_conservation.pdf",
+      "caption": "The imposed reconnecting-field mode is not exponentially growing; outflow develops and the open-boundary energy budget is shown explicitly."
+    },
+    {
+      "title": "Q1/Q2 width and current histories",
+      "src": "assets/figures/Q1_Q2_width_current_histories.png",
+      "pdf": "assets/figures/Q1_Q2_width_current_histories.pdf",
+      "caption": "Both matched uniform-η cases broaden and lose peak current; the weak-noise perturbation makes little global difference."
+    },
+    {
+      "title": "Q1/Q4/Q5 history comparison",
+      "src": "assets/figures/Q1_Q4_Q5_histories.png",
+      "pdf": "assets/figures/Q1_Q4_Q5_histories.pdf",
+      "caption": "A stronger seed increases island response; a thinner start still approaches a similarly broad late sheet."
+    },
+    {
+      "title": "Q1/Q4/Q5 topology maps",
+      "src": "assets/figures/Q1_Q4_Q5_topology_maps.png",
+      "pdf": "assets/figures/Q1_Q4_Q5_topology_maps.pdf",
+      "caption": "Native fields and flux contours distinguish an imposed X-type seed from later closed-flux topology."
+    },
+    {
+      "title": "Q6 width and peak-current history",
+      "src": "assets/figures/Q6_width_current_history.png",
+      "pdf": "assets/figures/Q6_width_current_history.pdf",
+      "caption": "The global current width grows through t=50 while peak |Jz| declines."
+    },
+    {
+      "title": "Q6 native-face mode spectrum",
+      "src": "assets/figures/Q6_native_modes.png",
+      "pdf": "assets/figures/Q6_native_modes.pdf",
+      "caption": "A coherent late m=1 increase is descriptive; it does not establish a stationary linear eigenvalue."
+    },
+    {
+      "title": "Q6 topology sequence",
+      "src": "assets/figures/Q6_topology_sequence.png",
+      "pdf": "assets/figures/Q6_topology_sequence.pdf",
+      "caption": "One growing closed-flux structure appears late; no persistent secondary island chain is validated."
+    },
+    {
+      "title": "Q6/Q7 modes and sheet-width diagnostics",
+      "src": "assets/figures/mode_and_sheet_histories.png",
+      "pdf": "assets/figures/mode_and_sheet_histories.pdf",
+      "caption": "Q7 existing analysis ends at t=28.8; width proxies diverge and the Jz HWHM is only about four cells."
+    },
+    {
+      "title": "Q3 finite-interval diagnostics",
+      "src": "assets/figures/Q3_SP_diagnostics.png",
+      "pdf": "assets/figures/Q3_SP_diagnostics.pdf",
+      "caption": "The driven case is invalid after t≈10.72 and is excluded from physical conclusions."
+    },
+    {
+      "title": "Q6/Q10 width, current, and flow comparison",
+      "src": "assets/figures/Q6_Q10_width_current_flow.png",
+      "pdf": "assets/figures/Q6_Q10_width_current_flow.pdf",
+      "caption": "The weak-noise run closely follows Q6 in global broadening and current decay; measured central-cut flow proxies differ modestly."
+    },
+    {
+      "title": "Q6/Q10 seeded mode and primary closed-flux proxies",
+      "src": "assets/figures/Q6_Q10_mode_topology.png",
+      "pdf": "assets/figures/Q6_Q10_mode_topology.pdf",
+      "caption": "Both cases retain similar seeded m=1 evolution and late closed-flux growth. Nearby O candidates can share one X-point pair; this is not counted as multiple plasmoids."
+    },
+    {
+      "title": "Q6/Q10 topology check at t≈37.5",
+      "src": "assets/figures/Q6_Q10_topology_validation.png",
+      "pdf": "assets/figures/Q6_Q10_topology_validation.pdf",
+      "caption": "Matched native Jz and reconstructed flux at t≈37.5 show one long closed-flux envelope in each run; the two Q10 O candidates lie within the same X-pair envelope."
+    }
+  ],
+  "downloads": [
+    {
+      "title": "Comprehensive Q1–Q7 research report",
+      "href": "assets/reports/Q1_Q7_THIN_SHEET_RECONNECTION_RESEARCH.pdf",
+      "description": "Twelve-page evidence-led synthesis; Q7 and follow-up status are explicitly time-stamped."
+    },
+    {
+      "title": "Original Q1/Q2/Q3 report",
+      "href": "assets/reports/THIN_SHEET_RECONNECTION_STUDY.pdf",
+      "description": "Earlier Q1/Q2 analysis and finite-interval Q3 documentation."
+    },
+    {
+      "title": "Q1/Q4/Q5 comparison report",
+      "href": "assets/reports/THIN_SHEET_Q1_Q4_Q5_COMPARISON.pdf",
+      "description": "Seed-strength and initial-thickness comparison."
+    },
+    {
+      "title": "Q6 verification report",
+      "href": "assets/reports/Q6_VERIFICATION_REPORT.pdf",
+      "description": "Source, boundaries, native modes, topology, numerical quality, and resource audit."
+    },
+    {
+      "title": "Q6/Q7 tearing-mode diagnostic",
+      "href": "assets/reports/Q6_Q7_TEARING_MODE_DIAGNOSTIC.pdf",
+      "description": "Frozen modal/topology results; Q7 detailed analysis currently stops at t=28.8."
+    },
+    {
+      "title": "Compact verified run matrix",
+      "href": "assets/data/run_matrix.csv",
+      "description": "Machine-readable configurations and evidence/status notes."
+    },
+    {
+      "title": "Q1/Q4/Q5 time series",
+      "href": "assets/data/Q1_Q4_Q5_timeseries.csv",
+      "description": "Reduced width, current, flow, energy, and validity histories."
+    },
+    {
+      "title": "Q6 time series",
+      "href": "assets/data/Q6_plasmoid_timeseries.csv",
+      "description": "Reduced native-field Q6 geometry, flow, mode, and topology history."
+    },
+    {
+      "title": "Q7 tearing mode fits",
+      "href": "assets/data/Q7_tearing_modes.csv",
+      "description": "Existing fit records; descriptive only, not proof of a linear eigenmode."
+    },
+    {
+      "title": "Research report LaTeX source",
+      "href": "assets/reports/Q1_Q7_THIN_SHEET_RECONNECTION_RESEARCH.tex",
+      "description": "Source used to build the standalone 12-page PDF."
+    },
+    {
+      "title": "Movie frame/decode verification",
+      "href": "assets/data/MOVIE_VERIFICATION.csv",
+      "description": "Frame counts, sampled simulation times, dimensions, and full-stream FFmpeg decode for all 21 primary and retained Q1–Q7 clips."
+    },
+    {
+      "title": "Q8–Q11 initial-condition and validation summary",
+      "href": "assets/data/Q8_Q11_preflight.csv",
+      "description": "Sampled perturbation amplitude, divergence, grid resolution, and target-layer cell count."
+    },
+    {
+      "title": "Q8–Q11 validation results (with production state)",
+      "href": "assets/data/Q8_Q11_validation_summary.csv"
+    },
+    {
+      "title": "Athena++ source/build hashes",
+      "href": "assets/data/source_hashes.txt",
+      "description": "SHA-256 provenance for the pgen source, executable, reference deck, and derived inputs."
+    },
+    {
+      "title": "Q8–Q11 input SHA-256",
+      "href": "assets/data/Q8_Q11_input_sha256.txt",
+      "description": "Checksums for all four production input decks; validation inputs are listed in the source directory."
+    },
+    {
+      "title": "Static-site asset manifest",
+      "href": "ASSET_MANIFEST.csv",
+      "description": "Relative asset names, byte sizes, and SHA-256 checksums for the local dashboard build."
+    },
+    {
+      "title": "Q8–Q11 job and validation status",
+      "href": "assets/data/Q8_Q11_submission_status.md",
+      "description": "Current validation, production, scheduler state, and resolution-based hold decisions."
+    },
+    {
+      "title": "Q6/Q10 native diagnostic time series",
+      "href": "assets/data/Q6_Q10_timeseries.csv",
+      "description": "Matched derived widths, length/aspect proxies, flow, peak current, seeded mode, and closed-flux diagnostics; Q10 has 201 samples through t=50."
+    },
+    {
+      "title": "Q6/Q10 topology samples",
+      "href": "assets/data/Q6_Q10_topology.csv",
+      "description": "Sampled null and closed-flux classifier output; multiple O candidates may share one X-pair envelope."
+    },
+    {
+      "title": "Q10 forcing budget summary",
+      "href": "assets/data/Q10_noise_budget.csv",
+      "description": "Aggregated stochastic forcing moments and cumulative logged energy terms from all rank-local diagnostics."
+    }
+  ]
+}

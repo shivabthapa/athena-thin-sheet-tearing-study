@@ -1,0 +1,23 @@
+run,movie_type,file,width,height,fps,frames,duration_s,sample_times_code,sample_indices,visual_contact_sheet,decode
+Q1,clean_comparison,Q1_Jz_Vy_clean.mp4,1920,870,6/1,251,41.833333,"0,6.6,12.5,18,25","0,66,125,180,250",qa/movies/Q1_clean_comparison_sampled_frames.jpg,PASS full-stream decode
+Q1,legacy_side_by_side,Q1_Jz_Vy_side_by_side.mp4,1040,492,6/1,251,41.833333,"0,6.6,12.5,18,25","0,66,125,180,250",qa/movies/Q1_legacy_side_by_side_sampled_frames.jpg,PASS full-stream decode
+Q1,legacy_8panel,Q1_thin_sheet_8panel_flux.mp4,1296,1890,6/1,251,41.833333,"0,6.6,12.5,18,25","0,66,125,180,250",qa/movies/Q1_legacy_8panel_sampled_frames.jpg,PASS full-stream decode
+Q2,clean_comparison,Q2_Jz_Vy_clean.mp4,1920,870,6/1,251,41.833333,"0,6.6,13.2,19,25","0,66,132,190,250",qa/movies/Q2_clean_comparison_sampled_frames.jpg,PASS full-stream decode
+Q2,legacy_side_by_side,Q2_Jz_Vy_side_by_side.mp4,1040,492,6/1,251,41.833333,"0,6.6,13.2,19,25","0,66,132,190,250",qa/movies/Q2_legacy_side_by_side_sampled_frames.jpg,PASS full-stream decode
+Q2,legacy_8panel,Q2_thin_sheet_noise_8panel_flux.mp4,1296,1890,6/1,251,41.833333,"0,6.6,13.2,19,25","0,66,132,190,250",qa/movies/Q2_legacy_8panel_sampled_frames.jpg,PASS full-stream decode
+Q3,clean_comparison,Q3_Jz_Vy_clean.mp4,1920,870,6/1,108,18.000000,"0,4,8,10,10.7","0,40,80,100,107",qa/movies/Q3_clean_comparison_sampled_frames.jpg,PASS full-stream decode
+Q3,legacy_side_by_side,Q3_Jz_Vy_side_by_side.mp4,1040,492,6/1,108,18.000000,"0,4,8,10,10.7","0,40,80,100,107",qa/movies/Q3_legacy_side_by_side_sampled_frames.jpg,PASS full-stream decode
+Q3,legacy_8panel,Q3_driven_SP_8panel.mp4,1296,1890,6/1,108,18.000000,"0,4,8,10,10.7","0,40,80,100,107",qa/movies/Q3_legacy_8panel_sampled_frames.jpg,PASS full-stream decode
+Q4,clean_comparison,Q4_Jz_Vy_clean.mp4,1920,870,6/1,251,41.833333,"0,5,10,17,25","0,50,100,170,250",qa/movies/Q4_clean_comparison_sampled_frames.jpg,PASS full-stream decode
+Q4,legacy_side_by_side,Q4_Jz_Vy_side_by_side.mp4,1040,492,6/1,251,41.833333,"0,5,10,17,25","0,50,100,170,250",qa/movies/Q4_legacy_side_by_side_sampled_frames.jpg,PASS full-stream decode
+Q4,legacy_8panel,Q4_stronger_seed_8panel_flux.mp4,1296,1890,6/1,251,41.833333,"0,5,10,17,25","0,50,100,170,250",qa/movies/Q4_legacy_8panel_sampled_frames.jpg,PASS full-stream decode
+Q5,clean_comparison,Q5_Jz_Vy_clean.mp4,1920,870,6/1,251,41.833333,"0,5,7,15,25","0,50,70,150,250",qa/movies/Q5_clean_comparison_sampled_frames.jpg,PASS full-stream decode
+Q5,legacy_side_by_side,Q5_Jz_Vy_side_by_side.mp4,1040,492,6/1,251,41.833333,"0,5,7,15,25","0,50,70,150,250",qa/movies/Q5_legacy_side_by_side_sampled_frames.jpg,PASS full-stream decode
+Q5,legacy_8panel,Q5_thinner_sheet_8panel_flux.mp4,1296,1890,6/1,251,41.833333,"0,5,7,15,25","0,50,70,150,250",qa/movies/Q5_legacy_8panel_sampled_frames.jpg,PASS full-stream decode
+Q6,clean_comparison,Q6_Jz_Vy_clean.mp4,1920,1200,6/1,501,83.500000,"0,8.3,16.3,33.5,50","0,83,163,335,500",qa/movies/Q6_clean_comparison_sampled_frames.jpg,PASS full-stream decode
+Q6,legacy_side_by_side,Q6_Jz_Vy_side_by_side.mp4,1920,316,6/1,501,83.500000,"0,8.3,16.3,33.5,50","0,83,163,335,500",qa/movies/Q6_legacy_side_by_side_sampled_frames.jpg,PASS full-stream decode
+Q6,legacy_8panel,Q6_large_domain_8panel_flux.mp4,2430,1296,6/1,501,83.500000,"0,8.3,16.3,33.5,50","0,83,163,335,500",qa/movies/Q6_legacy_8panel_sampled_frames.jpg,PASS full-stream decode
+Q7,clean_comparison,Q7_Jz_Vy_clean.mp4,1920,870,6/1,476,79.333333,"0,5,10,15,21.4,28.8,40,47.5","0,50,100,150,214,288,400,475",qa/movies/Q7_clean_comparison_sampled_frames.jpg,PASS full-stream decode
+Q7,legacy_side_by_side,Q7_Jz_Vy_side_by_side.mp4,1040,492,6/1,215,35.833333,"0,5,10,15,21.4","0,50,100,150,214",qa/movies/Q7_legacy_side_by_side_sampled_frames.jpg,PASS full-stream decode
+Q7,legacy_8panel,Q7_low_eta_8panel_flux_partial.mp4,1296,1890,6/1,215,35.834635,"0,5,10,15,21.4","0,50,100,150,214",qa/movies/Q7_legacy_8panel_sampled_frames.jpg,PASS full-stream decode
+Q10,clean_comparison,Q10_Jz_Vy_clean.mp4,1920,1200,6/1,201,33.5,"0,25,50","0,100,200",qa/clean_movie_previews/Q10_contact.png,PASS full-stream decode

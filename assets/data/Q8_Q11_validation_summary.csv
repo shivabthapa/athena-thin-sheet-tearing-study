@@ -1,0 +1,5 @@
+run,validation_job,validation_state,simulation_time,snapshots,grid,eta_min,eta_max,sampled_seed_fraction,rho_min,p_min,max_abs_divB,noise_stats,production_job,production_state,interpretation
+Q8,11446273,COMPLETED,0.05,2,512x2048,0.0001,0.0001,0.0499293,0.9644556,0.0486268,4.510836e-13,no,none,not submitted,Validation only; production held because nominal SP half-width is 5.12 cells and both eta and seed changed.
+Q9,11446274,COMPLETED,0.05,2,512x4096,0.001,0.001,0.0998587,0.9342686,0.0483918,4.575819e-13,no,none,not submitted,Validation passed at t=0.05 only; no production or physical evolution result.
+Q10,11446275,COMPLETED,0.05,2,512x2048,0.001,0.001,0.0998586,0.9342182,0.0483902,7.838357e-13,yes,11446368,"COMPLETED, exit 0, t=50",Validation passed; Q10 production completed through t=50. Q6-matched diagnostics show almost identical broadening and seeded-mode/topology response; no confirmed secondary chain.
+Q11,11446276,COMPLETED,0.05,2,512x2048,0.001,0.001,0.0991719,0.9692878,0.0476512,4.387640e-13,no,none,not submitted,Validation only; production held because initial half-thickness is 5.12 cells.

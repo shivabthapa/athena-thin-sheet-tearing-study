@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,tabularx,graphicx,hyperref,caption,float,microtype,xcolor}
+\usepackage[T1]{fontenc}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!50!black,citecolor=blue!45!black}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.35em}\setlength{\parindent}{0pt}
+\graphicspath{{../../figures/}{../../q6_existing_run_verification/figures/}{../../tearing_mode_growth_test/figures/}{../assets/figures/}}
+\title{Force-free resistive current sheets: perturbation response, layer formation, and plasmoid evidence}
+\author{Athena++ numerical study on Dartmouth Discovery}
+\date{Evidence cut: 21 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We synthesize the Q1--Q7 force-free current-sheet study and the Q8--Q11 follow-up status, including completed Q10 production. In freely evolving uniform-resistivity runs, global sheet-width proxies grow and peak current declines. Finite seeds generate closed-flux structures, but the diagnostics do not establish a sustained Sweet--Parker state or a secondary plasmoid chain. Q6 shows interval-dependent late growth of its imposed long-wavelength mode; Q10, which adds weak continuous momentum noise to Q6, closely follows Q6 in width, current, seeded-mode, and topology histories. Q7 reached native $t=47.50$ (476 fields) before its 24-hour wall limit, below the requested $t=50$; its finalizer is still active and detailed modal/topology diagnostics remain frozen at $t=28.8$. Q3 is invalid after $t\simeq10.72$. Q8, Q9, and Q11 have only short validation output: Q8 and Q11 production were held for marginal resolution, and Q9 production was not submitted. These results distinguish a primary-scale closed-flux response from verified linear tearing, a sustained Sweet--Parker layer, or secondary plasmoid instability.
+\end{abstract}
+
+\section{Question and executive findings}
+The study separates four ideas that are often conflated: an imposed X-type seed, primary tearing of a background sheet, formation of a quasi-steady Sweet--Parker (SP) layer, and secondary tearing of that SP layer into a plasmoid chain. A nonzero $\eta J_z$, a local null, or an elongated current band alone is not sufficient evidence for the latter stages.
+
+\begin{itemize}
+\item The unperturbed force-free profile is motionless and in transverse force balance. Uniform-$\eta$, undriven cases dissipate and broaden; no persistent inflow is imposed.
+\item Q1/Q2 are nearly identical. The audited Q2 stochastic source is correctly normalized, but $\epsilon=10^{-4}$ injects negligible energy relative to the system budget.
+\item Q4's larger seed produces an earlier/larger closed-flux response than Q1; Q5's thinner, finer-grid sheet rapidly broadens. Neither demonstrates a sustained SP state.
+\item Q6 has the clearest late coherent $m=1$ signal and one growing island, but it broadens continuously. Its brief elongated interval fails simultaneous thickness, aspect-ratio, inflow, and outflow SP checks; no persistent secondary chain is found.
+\item Q7 stopped at native $t=47.50$ after its 24-hour wall limit (476 fields; requested $t=50$ not reached). Its finalizer 11417331 is still active; detailed mode/topology results stop at $t=28.8$ and flag a four-cell current-HWHM proxy.
+\item None of Q1--Q7 establishes a sustained, plasmoid-unstable SP layer. This is a statement about the verified available diagnostics, not a claim that the MHD system cannot form one under sustained driving.
+\end{itemize}
+
+\section{Model, geometry, and numerical definition}
+The coordinate convention is $x$ normal to the sheet and inflow, $y$ along the sheet and outflow, and $z$ ignorable. The force-free base state is
+\begin{align}
+B_x&=0, & B_y&=B_0\tanh\!\left(\frac{x-x_c}{\delta_0}\right), &
+B_z&=B_0\operatorname{sech}\!\left(\frac{x-x_c}{\delta_0}\right),\\
+\rho&=\rho_0, & p&=p_0, & \mathbf v&=0.
+\end{align}
+It satisfies $B_y^2+B_z^2=B_0^2$ and $\mathbf J\parallel\mathbf B$ in the continuum base state. The governing system is resistive MHD,
+\begin{align}
+\partial_t\mathbf B&=\nabla\times(\mathbf v\times\mathbf B)-\nabla\times(\eta\mathbf J),\qquad \nabla\cdot\mathbf B=0,\\
+\partial_t(\rho\mathbf v)+\nabla\cdot(\rho\mathbf v\mathbf v+\mathsf P^*)&=\nabla\cdot\mathsf{M}+\text{(implemented source terms)},\\
+\partial_t E+\nabla\cdot\mathbf F_E&=\text{boundary and source terms},
+\end{align}
+with adiabatic $\gamma=5/3$ and Ohmic diffusion active. Unless stated otherwise, runs use Athena++ constrained transport, Cartesian coordinates, HLLD, VL2, second-order reconstruction, double precision, CFL 0.2, and zero-gradient ``outflow'' ghost-cell copying. Those boundaries are not characteristic nonreflecting or diode boundaries and do not clamp emergent inflow.
+
+The seed is applied once through a flux function,
+\begin{equation}
+\delta A_z=-\psi_0\exp\!\left[-\frac{(x-x_c)^2}{2\delta_0^2}\right]
+\sin^2\!\left[\frac{\pi(y-y_{\min})}{L_y}\right],\qquad
+\psi_0=\mathrm{perturb\_bx}\frac{L_y}{\pi},
+\end{equation}
+with $\delta B_x=\partial_y\delta A_z$ and $\delta B_y=-\partial_x\delta A_z$. The face-centered field is differenced from shared edge values, preserving discrete CT divergence to roundoff. The sampled peak vector $|\delta\mathbf B|/B_0$ is approximately the requested seed fraction; the input parameter itself is not that fraction. Because the finite seed breaks force balance, early transients include seed relaxation.
+
+For a sheet length $L_{\rm CS}$, local upstream Alfv\'en speed $V_{A,up}$, and magnetic diffusivity $\eta$, define $S_{\rm CS}=L_{\rm CS}V_{A,up}/\eta$. A steady SP comparison would have $\delta_{\rm SP}/L\sim S^{-1/2}$, $V_{in}/V_A\sim S^{-1/2}$ and $V_{out}\sim V_A$. The domain-based $S$ quoted below is nominal; a measured local $S_{\rm CS}$ is only meaningful while a finite reconnecting sheet length can be identified.
+
+\clearpage
+\section{Experiment matrix and status}
+\small
+\begin{longtable}{@{}p{0.45in}p{0.66in}p{0.56in}p{0.55in}p{0.50in}p{0.58in}p{0.82in}p{1.45in}@{}}
+\toprule Case & Domain; grid & $\delta_0$ & $\eta$ & seed & nominal $S$ & status / time & Main evidence or purpose \\
+\midrule\endhead
+Q1 & $2\times2$; $512^2$ & .04 & .001 & 5\% & 1000 & complete; 25 & Broadens; one late closed-flux response; no sustained linear tearing. \\
+Q2 & $2\times2$; $512^2$ & .04 & .001 & 5\% & 1000 & complete; 25 & Q1 plus $\epsilon=10^{-4}$ continuous momentum noise; near-identical evolution. \\
+Q3 & $2\times2$; $1024^2$ & .04 & .001 & 1\% & 1000 & invalid after 10.72 & Boundary-driven inflow attempt; finite fields only through 10.700; exclude from physical conclusions. \\
+Q4 & $2\times2$; $512^2$ & .04 & .001 & 10\% & 1000 & complete; 25 & Stronger finite seed; earlier/larger island response, but broadening. \\
+Q5 & $2\times2$; $1024^2$ & .02 & .001 & 5\% & 1000 & complete; 25 & Thinner initial sheet at matched 10.24 cells/$\delta_0$; rapidly broadens. \\
+Q6 & $2\times8$; $512\times2048$ & .04 & .001 & 10\% & 4000 & complete; 50 & One global $m=1$ seed, no forcing; broadening, late coherent mode and one island. \\
+Q7 & $2\times2$; $2048^2$ & .04 & .0001 & 10\% & 10000 & stopped at $t=47.50$ (476 fields) & Job 11445287 exited 0 after wall limit; target $t=50$ not reached. Finalizer 11417331 remains active. \\
+Q8 & Q6 grid & .04 & .0001 & 5\% & 40000 & validation passed; no production & Job 11446273, $t=0.05$, 2 fields; max $|\nabla\cdot B|=4.51\times10^{-13}$. Held: nominal SP half-width 5.12 cells. \\
+Q9 & $2\times16$; $512\times4096$ & .04 & .001 & 10\% & 8000 & validation passed; no production & Job 11446274 completed at $t=0.05$ (2 fields); max $|\nabla\cdot B|=4.58\times10^{-13}$. \\
+Q10 & Q6 grid & .04 & .001 & 10\% & 4000 & production complete; $t=50$ & Job 11446368 exited 0; 201 fields. Matched diagnostics show Q6-like broadening and no secondary chain. \\
+Q11 & Q6 grid & .02 & .001 & 10\% & 4000 & validation passed; no production & Job 11446276, $t=0.05$, 2 fields; max $|\nabla\cdot B|=4.39\times10^{-13}$. Held: initial $\delta_0$ spans 5.12 cells. \\
+\bottomrule
+\end{longtable}
+\normalsize
+All Q1--Q11 seeds use the single-mode $A_z$ form above, with the physical wavelength adjusted when the domain changes; stochastic momentum forcing is used only in Q2 and Q10. Q8 changes both resistivity and seed amplitude, so it would not isolate either factor even if resolved. Q9's coefficient is halved to preserve the 10\% sampled field perturbation when $L_y$ doubles. Q10 retains Q6 physics and adds audited $\epsilon=10^{-4}$ white noise. Q11's coefficient is halved because $\delta_0$ halves. Q8, Q9, and Q11 have validation only; Q10 is the only completed Q8--Q11 production run.
+
+\section{Q1/Q2: uniform resistivity and weak stochastic forcing}
+Q1 and Q2 each have 251 field outputs and 1251 history samples through $t=25$. Magnetic half-amplitude distance rises from 0.02429 to 0.06001 (Q1) and 0.05970 (Q2); the tanh-equivalent final widths are about 0.109 and 0.109. Current-HWHM reaches 0.1271 and 0.1263, while peak sheet $|J_z|$ drops from 24.88 to 8.65 and 8.71. Thus the endpoint change is broadening/current decay, not sustained thinning.
+
+Q2 applies the audited post-VL2 Brownian momentum increment $\Delta(\rho v_i)=\epsilon\rho r_i\sqrt{\Delta t}$, $r_i\sim U[-1,1]$, with the exact kinetic-energy change added to total energy. Its logged quadratic injection through 25 is $3.38\times10^{-7}$, around $1.4\times10^{-7}$ of initial total energy. Matched Q2--Q1 endpoint field differences are small. First closed contour times (12.0 and 13.2) are not linear tearing onset times; neither has a sustained exponential tearing interval.
+
+\begin{figure}[H]\centering\includegraphics[width=.95\linewidth]{Q1_Q2_width_current_histories.png}\caption{Q1 and Q2 measured width/current histories in code units. Hollow markers identify the nearly coincident Q2 samples; no artificial offset is applied. Both widths grow as peak current falls.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.95\linewidth]{Q1_Q2_modes_flows_conservation.png}\caption{Mode, flow, and conservation diagnostics for matched Q1/Q2. Hollow markers distinguish Q2 where traces overlap. The continuous Q2 random source does not produce a material change in the global sheet response over this run.}\end{figure}
+
+\section{Q3: boundary-driven attempt is not a valid SP result}
+Q3 imposed an inflow ramp at the normal boundaries but developed a boundary-localized collapse. The last fully finite history/native-field interval ends at $t=10.700003$; hydro fields become nonfinite after approximately 10.72. The nominal run continuation to 25 is invalid and excluded. A narrow-looking segment in that invalid interval cannot be interpreted as SP formation. This experiment documents a failed numerical realization of the chosen boundary prescription, not a clean physical comparison with the free-relaxation runs.
+
+\begin{figure}[H]\centering\includegraphics[width=.96\linewidth]{Q3_SP_diagnostics.png}\caption{Q3 driven-boundary diagnostics from the finite interval, with time in code units. The invalid late state is excluded; the plot does not establish a sustained SP layer.}\end{figure}
+
+\section{Q4/Q5: seed amplitude and initial thickness}
+Q4 doubles the Q1 seed, while Q5 halves $\delta_0$ and doubles resolution to preserve 10.24 cells per initial half-thickness. The peak sheet current is highest at $t=0$ in all three and subsequently declines. Their magnetic-width proxies grow from 0.0243 (Q1), 0.0271 (Q4), and 0.0121 (Q5) to 0.0600, 0.0728, and 0.0597 by $t=25$. Q4 has one closed island by the $t=10$ topology sample and larger final closed flux than Q1. Q5 rapidly broadens toward nearly the Q1 endpoint width. These are responses to a finite imposed seed on a relaxing sheet, not evidence of spontaneous linear tearing. The global current-HWHM length is boundary-censored; SP layer length cannot be inferred from it.
+
+\begin{figure}[H]\centering\includegraphics[width=.97\linewidth]{Q1_Q4_Q5_histories.png}\caption{Matched width/current/flow histories for Q1, stronger-seed Q4, and thinner/finer-grid Q5. Increased initial current in Q5 does not prevent rapid broadening.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.97\linewidth]{Q1_Q4_Q5_topology_maps.png}\caption{Selected native-field topology maps with reconstructed flux contours. Closed-flux structure is reported separately from linear-mode growth; the initial imposed X topology is not counted as a tearing onset.}\end{figure}
+
+\section{Q6: extended domain, broadening, and a growing primary-scale structure}
+Q6 uses $[0,2]\times[0,8]$, $512\times2048$, $\Delta x=0.00390625$, $\delta_0=0.04$, $\eta=10^{-3}$, $B_0=\rho_0=1$, and $p_0=0.05$. The actual seed is a global $m=1$ mode with wavelength 8, sampled peak $|\delta\mathbf B|/B_0=0.09986$; noise and imposed drive are zero. The base equilibrium is force-free, but the finite seed creates a substantial initial force transient.
+
+The smallest global current-HWHM proxy occurs initially at 0.04297 (about 11 cells); it grows to 0.1289 by 16.3 and 0.3203 by 50. Peak $|J_z|$ falls from 24.98 to 5.42. A finite current half-length is measurable only briefly; at $t=16.3$, $L_{1/2,J}=3.988$, $V_{A,up}=0.955$, and $S_{CS}\simeq3808$. The measured thickness is 0.1289 versus local SP reference 0.0646, aspect ratio 30.9 versus $\sqrt{S}=61.7$, sampled inflow 0.00849 versus 0.0155, and local central outflow is weak. The global peak outflow is boundary-adjacent, not a representative central exhaust. This is a transient elongated concentration, not a quantitatively established SP layer.
+
+The native face-integral $m=1$ coefficient grows and decays nonmonotonically early, then shows a late coherent increase. Different defensible fit intervals yield descriptive $\gamma\approx0.14$--$0.20$; this spread and the changing background preclude a clean stationary eigenvalue. One closed island is first validated near $t=33.5$ and grows to width 0.324 and flux proxy 0.0466 by 50. No persistent secondary chain is identified.
+
+\begin{figure}[H]\centering\includegraphics[width=.97\linewidth]{Q6_width_current_history.png}\caption{Q6 global width and peak-current evolution: broadening begins at initialization and continues through $t=50$.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.97\linewidth]{Q6_native_modes.png}\caption{Q6 native-face mode spectrum and amplitude history. The late organized $m=1$ growth is compatible with a primary-scale island response, but occurs after substantial background relaxation and does not demonstrate secondary tearing.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.97\linewidth]{Q6_topology_sequence.png}\caption{Q6 selected $J_z$ and flux-function topology. A single large closed region grows; the short elongated interval does not develop a resolved plasmoid chain.}\end{figure}
+
+\section{Q7: lower resistivity with a critical resolution caveat}
+Q7 has $[0,2]^2$, $2048^2$, $\delta_0=0.04$, $\eta=10^{-4}$, and a 10\% seed. Its nominal domain-based $S=10^4$ and nominal SP half-width is 0.01, about 10.24 cells at $\Delta x=0.0009766$. Production job 11445287 exited Slurm COMPLETED/0:0 after its 24-hour wall limit; native HST and fields extend to $t=47.50$ with 476 field frames, short of requested $t=50$. The Q6/Q7 finalizer job 11417331 is still RUNNING. We do not label the target duration complete.
+
+The latest existing detailed tearing-mode report freezes its Q7 analysis at $t=28.8$. There, a single dominant closed-flux structure has width 0.478 and enclosed-flux proxy 0.322. Candidate log-linear Fourier slopes are interval-dependent, and multiple modes have coherent phases; those facts show organized evolution but do not isolate a linear eigenmode. The current-HWHM proxy is 0.00391, about four cells, while a magnetic-slope width proxy is much larger. A one-island state is not a secondary plasmoid chain, and the late current width is resolution-sensitive. Any further Q7 claims await the active finalizer and renewed width/topology checks on final fields.
+
+\begin{figure}[H]\centering\includegraphics[width=.98\linewidth]{mode_and_sheet_histories.png}\caption{Existing Q6/Q7 mode and sheet diagnostics. Q7 is analyzed only through $t=28.8$ here; its subsequent native output is present but current finalized diagnostics are pending. Width-proxy disagreement makes late Q7 layer thickness uncertain.}\end{figure}
+
+\section{Cross-run interpretation and limits}
+The evidence supports diffusion and relaxation in freely evolving uniform-$\eta$ cases: without a sustained compressive inflow, the initial sheet loses peak current and widens. The finite seed adds an initial magnetic force imbalance, so early motion cannot be treated as a linear perturbation of an exact equilibrium. Q4 indicates seed amplitude affects how quickly closed-flux structure becomes visible; Q1/Q2 show the weak audited stochastic forcing is dynamically small; Q5 shows a thinner but resolved initial sheet still broadens; Q6 shows domain length permits a longer-wavelength mode and larger island but does not maintain a thin SP state. Q7's high nominal $S$ is not sufficient by itself: the sheet must be both formed and sufficiently resolved, and its measured local geometry must support the SP assumptions.
+
+Boundary extrapolation is zero-gradient, not nonreflecting. Q6 records boundary mass exchange and late guide-field depletion; boundary feedback is plausible but its causal contribution is not isolated. Q3's boundary-driven experiment is invalid after a numerical collapse. No controlled conclusion about boundary reflections or a maintained SP state follows.
+
+Important limitations: (i) the topology analyzer samples discrete times and finite grids; (ii) Q6 modal fits depend on fit interval and a strongly evolving background; (iii) Q7 final detailed diagnostics lag native output; (iv) no resolution-convergence series exists for the Q6 transient layer or Q7 late current width; (v) no completed case holds the sheet in a sustained SP equilibrium. 
+
+\section{Q8--Q11 follow-up status and hypotheses}
+Q7 job 11445287 exited Slurm COMPLETED/0:0 after the 24-hour wall limit; the latest complete field/HST/checkpoint is at $t=47.50$ (476 fields), short of requested $t=50$. Finalizer 11417331 remains RUNNING. Q8 validation 11446273, Q9 validation 11446274, Q10 validation 11446275, and Q11 validation 11446276 all completed at $t=0.05$ with two finite snapshots, positive density and pressure, uniform prescribed resistivity, and saved-field $|\nabla\cdot B|<8\times10^{-13}$. Q8/Q11 production were held because the prescribed initial sheet or nominal SP width spans only 5.12 cells; Q9 production was not submitted. Q10 production job 11446368 completed with 201 fields and HST through $t=50$; its native-field Q6-matched analysis is complete.
+
+
+\begin{table}[H]\small\centering
+\caption{Latest scheduler status and short validation evidence for Q7--Q11. Validation snapshots are not production evolution.}
+\begin{tabularx}{\linewidth}{@{}p{0.45in}p{1.55in}p{0.85in}X@{}}\toprule
+Run & Job / status & Saved time & Verified evidence / interpretation \\\midrule
+Q7 & 11445287 COMPLETED/0:0; finalizer 11417331 RUNNING & $t=47.50$; 476 fields & Wall limit stopped the run below requested $t=50$; final checkpoint and HST end at 47.50. Detailed diagnostics remain frozen at 28.8. \\
+Q8 & 11446273 complete; production held & $t=0.05$; 2 fields & $\rho_{min}=0.9645$, $p_{min}=0.04863$, sampled seed 0.04993, max $|\nabla\cdot B|=4.51\times10^{-13}$. \\
+Q9 & 11446274 validation complete; no production & $t=0.05$; 2 fields & Positive density/pressure, uniform $\eta=0.001$, sampled seed 0.09986, max $|\nabla\cdot B|=4.58\times10^{-13}$. \\
+Q10 & 11446275 validation complete; 11446368 production complete & $t=50$; 201 fields & See native comparison below; production exit 0 and per-rank stochastic logs cover the run. \\
+Q11 & 11446276 complete; production held & $t=0.05$; 2 fields & $\rho_{min}=0.9693$, $p_{min}=0.04765$, seed 0.09917, max $|\nabla\cdot B|=4.39\times10^{-13}$. \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Q10: weak continuous noise compared directly with Q6}
+Q10 adds $\epsilon=10^{-4}$ momentum noise (seed 20261201) to the otherwise matched Q6 setup. The production run completed through $t=50$ with 201 field snapshots. Across 18,912 rank-local forcing records, the measured component second moments are 0.333344 and 0.333340, consistent with the target uniform distribution variance $1/3$; component means are $-2.62\times10^{-5}$ and $1.08\times10^{-5}$. The cumulative logged total-energy increment is $4.56\times10^{-8}$ and the Ito quadratic contribution is $2.78\times10^{-8}$, corresponding to $4.98\times10^{-9}$ and $3.03\times10^{-9}$ of the initial total energy ($E_0=9.1614$). The logged total includes $\mathbf v\cdot\Delta\mathbf p$, so it need not equal the quadratic contribution.
+
+At $t=50$, Q10's magnetic-width proxy is 0.3668566 versus 0.3666205 for Q6 (0.064\% higher); the current HWHM is 0.3203125 for both; peak $|J_z|$ is 5.55685 versus 5.42445 (2.44\% higher). Maximum sampled inflow and outflow are 0.03213 and 0.08667 in Q10, versus 0.01527 and 0.05915 in Q6; these are diagnostic maxima and are not a steady mass-balanced exhaust. The seeded $m=1$ amplitudes end at 0.1011065 and 0.1011106. Windowed Q10 log-slopes are $-0.00656$, $+0.00361$, $+0.00229$, and $+0.00194$ over $[5,15]$, $[15,25]$, $[25,35]$, and $[35,45]$; Q6 gives $-0.00659$, $+0.00369$, $+0.00227$, and $+0.00189$. This is not a sustained clean exponential growth interval.
+
+Both topology scans first identify a closed-flux structure near $t=33.5$. At $t=50$ the largest closed-flux proxies are nearly the same (Q10 flux 0.04590 and width 0.32813; Q6 flux 0.04658 and width 0.32422). The classifier occasionally identifies two nearby O candidates inside the same X-point pair; this is not evidence for two independent islands. In combination with the mode and resolution-sensitive geometry, the analysis supports one primary-scale closed-flux response and no confirmed secondary plasmoid chain. The low noise level does not materially alter Q6's broadening or primary-scale evolution.
+
+\begin{figure}[H]\centering\includegraphics[width=.96\linewidth]{Q6_Q10_width_current_flow.png}\caption{Matched Q6 and Q10 native-field histories. Both broaden and lose peak current through $t=50$; line styles distinguish the nearly overlapping cases. Velocity traces are center-cut proxies, not steady-state inflow/outflow measurements.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.92\linewidth]{Q6_Q10_mode_topology.png}\caption{The seeded $m=1$ signal and largest closed-flux proxies are similar in Q6 and Q10. Nearby O candidates can share the same X-point pair; a count of null candidates is not used as a plasmoid count.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.90\linewidth]{Q6_Q10_topology_validation.png}\caption{Matched $J_z$ maps and selected reconstructed $A_z$ contours near $t=37.5$. The long closed-flux envelope is a single primary-scale structure in each run; the paired Q10 O candidates lie within one X-pair envelope.}\end{figure}
+
+Q8 combines $\eta=10^{-4}$ with a 5\% seed, so the two changes are confounded; its nominal SP half-width is only 5.12 cells. Q11's initial half-thickness is also 5.12 cells on the prescribed mesh. Production for both was withheld. Q9 passed only a $t=0.05$ validation and has no production; Q10 is the only completed Q8--Q11 production case.
+
+\section{Conclusions}
+Across completed Q1, Q2, Q4, Q5, Q6, and Q10 histories, broadening and peak-current decay dominate. Q6 and Q10 are nearly identical despite weak noise; neither establishes a sustained Sweet--Parker layer or secondary plasmoid chain. Q7 stopped at $t=47.50$ after its wall limit, Q3 is invalid after $t\simeq10.72$, and Q8/Q9/Q11 have no production results. The tested freely relaxing configurations therefore do not demonstrate a sustained plasmoid-unstable layer.
+
+\section*{References}
+\small
+\setlength{\itemsep}{0pt}
+\begin{enumerate}
+\item S.-C. Lin, Y.-H. Liu, and X. Li, ``Fast magnetic reconnection induced by resistivity gradients in 2D magnetohydrodynamics,'' \emph{Physics of Plasmas} \textbf{28}, 072109 (2021), doi:\href{https://doi.org/10.1063/5.0052317}{10.1063/5.0052317}.
+\item Y.-M. Huang and A. Bhattacharjee, ``Scaling laws of resistive magnetohydrodynamic reconnection in the high-Lundquist-number, plasmoid-unstable regime,'' \emph{Physics of Plasmas} \textbf{17}, 062104 (2010), \href{https://arxiv.org/abs/1003.5951}{arXiv:1003.5951}. Their island-coalescence configuration with weak random forcing is methodological context, not the present force-free initial-value setup.
+\item N. F. Loureiro, A. A. Schekochihin, and S. C. Cowley, ``Instability of current sheets and formation of plasmoid chains,'' \emph{Phys. Plasmas} \textbf{14}, 100703 (2007).
+\end{enumerate}
+
+\end{document}

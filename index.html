@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Evidence-led Athena++ study of force-free resistive current sheets, tearing, Sweet–Parker formation and plasmoid instability.">
+  <title>Thin-sheet tearing & reconnection | Athena++ study</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/details.css">
+  <script defer src="assets/js/dashboard.js"></script>
+  <script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top">ATHENA++ <span>RECONNECTION STUDY</span></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <nav aria-label="Primary navigation">
+      <a href="#overview">Overview</a><a href="#matrix">Run matrix</a><a href="#findings">Findings</a>
+      <a href="#runs">Runs</a><a href="#media">Movies</a><a href="#results">Results</a><a href="#methods">Methods</a><a href="#downloads">Downloads</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero" id="overview">
+      <div class="eyebrow">Numerical research dashboard · Dartmouth Discovery · 2D resistive MHD</div>
+      <h1>When does a force-free sheet become a reconnection layer?</h1>
+      <p class="lede">A verified Q1–Q7 simulation sequence, with Q10 production completed and three other Q6-derived follow-ups at validation-only stage, tests whether a finite seed, lower resistivity, a longer outflow domain, or stochastic forcing produces primary tearing, a sustained Sweet–Parker layer, or a secondary plasmoid chain.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="assets/reports/Q1_Q7_THIN_SHEET_RECONNECTION_RESEARCH.pdf">Read the research report</a>
+        <a class="button" href="#matrix">Explore the experiment matrix</a>
+        <a class="button" href="#media">Watch native-field movies</a>
+      </div>
+      <div class="status-strip" id="status-strip" aria-live="polite"></div>
+      <div class="hero-grid">
+        <article class="hero-card"><span class="eyebrow">What is measured</span><strong>Widths, flows, flux topology, modes</strong><p>Reconnection is supported by coherent flux transfer and validated topology, not by a nonzero ηJ<sub>z</sub> or a null alone.</p></article>
+        <article class="hero-card"><span class="eyebrow">Current conclusion</span><strong>No sustained plasmoid-unstable SP layer established</strong><p>Q6 and Q10 broaden nearly identically; Q7 stopped at t=47.50 before its t=50 target, and its finalizer is still running.</p></article>
+          <article class="hero-card"><span class="eyebrow">Live work</span><strong>Q7 stopped short; Q10 complete</strong><p>Q7 native output ends at t=47.50 after the wall limit; finalizer 11417331 remains active. Q10 production completed through t=50. Q9 passed validation but has no production; Q8/Q11 passed short checks but are held because the specified mesh under-resolves their target thickness.</p></article>
+      </div>
+    </section>
+
+    <section class="section geometry-section">
+      <div class="section-heading"><div><div class="eyebrow">Model geometry</div><h2>One sheet, three distinct instability questions</h2></div><p class="section-intro">Coordinates and equilibrium follow the Athena++ implementation.</p></div>
+      <div class="geometry-grid">
+        <div class="geometry-sketch" role="img" aria-label="Current sheet geometry: x is inflow, y is outflow, z is ignorable; reconnecting By reverses across x and guide field Bz peaks at the sheet.">
+          <div class="axis-y"><span>outflow, (y)</span><i></i></div><div class="axis-x"><i></i><span>inflow, (x)</span></div>
+          <div class="sheet"><b>J<sub>z</sub></b><em>B<sub>y</sub> reverses</em><small>guide field B<sub>z</sub></small></div>
+          <div class="flow-top">V<sub>y</sub></div><div class="flow-bottom">V<sub>y</sub></div><div class="flow-left">V<sub>x</sub></div><div class="flow-right">V<sub>x</sub></div>
+          <div class="seed-mark">A<sub>z</sub> perturbation: one outflow mode</div>
+        </div>
+        <div class="equation-card">
+          <h3>Implemented physical model</h3>
+          <p class="eq">\[ \partial_t\mathbf B=\nabla\times(\mathbf v\times\mathbf B)-\nabla\times(\eta\mathbf J),\quad \nabla\cdot\mathbf B=0. \]</p>
+          <p class="eq">\[ B_y=B_0\tanh\!\frac{x-x_c}{\delta_0},\qquad B_z=B_0\operatorname{sech}\!\frac{x-x_c}{\delta_0},\qquad \mathbf v(0)=0. \]</p>
+          <p class="eq">\[ S_{\rm CS}=\frac{L_{\rm CS}V_{A,up}}{\eta},\qquad \frac{\delta_{\rm SP}}{L_{\rm CS}}\sim S_{\rm CS}^{-1/2}. \]</p>
+          <p class="note">The nominal domain Lundquist number is a scale estimate. A local \(S_{\rm CS}\) requires a finite measured sheet length and upstream state. The SP relation presumes a sustained, approximately steady layer.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="matrix">
+      <div class="section-heading"><div><div class="eyebrow">Experimental design</div><h2>Simulation matrix</h2></div><p class="section-intro">Each row states what changed and what the available outputs support.</p></div>
+      <div class="table-wrap"><table id="run-table"><thead><tr><th>Run</th><th>Purpose / parent</th><th>Domain · grid</th><th>δ<sub>0</sub></th><th>Seed</th><th>η</th><th>Nominal S</th><th>Status / coverage</th><th>Evidence / limitation</th></tr></thead><tbody></tbody></table></div>
+      <p class="table-foot">The table uses the nominal half-domain outflow length and \(V_A=1\) unless a run-specific definition is given. Q10 is the only completed Q8–Q11 production run; Q8/Q9/Q11 remain validation-only.</p>
+    </section>
+
+    <section class="section" id="findings">
+      <div class="section-heading"><div><div class="eyebrow">Evidence-led summary</div><h2>What the available simulations show</h2></div></div>
+      <div class="finding-grid" id="finding-grid"></div>
+      <div class="callout warning"><strong>Interpretation boundary</strong><p>Closed flux topology can be seeded or arise during nonlinear reorganization. A plasmoid-instability claim additionally needs a resolved, sufficiently long-lived thin layer, growing secondary modes/islands, and consistent flow/electric-field diagnostics.</p></div>
+    </section>
+
+    <section class="section" id="runs">
+      <div class="section-heading"><div><div class="eyebrow">Case notes</div><h2>Run-by-run evidence</h2></div><p class="section-intro">Use the same criteria across the sequence; distinguish imposed topology from dynamical growth.</p></div>
+      <div class="run-jump" id="run-jump"></div>
+      <div id="run-details"></div>
+    </section>
+
+    <section class="section" id="media">
+      <div class="section-heading"><div><div class="eyebrow">Native-field visualization</div><h2>Movies and selected frames</h2></div><p class="section-intro">Movie time labels are simulation time. Q3 contains only its finite interval; Q7 is explicitly partial.</p></div>
+      <div class="media-grid" id="media-grid"></div>
+      <p class="note">The eight-panel originals show \(J_z\), reconstructed \(A_z\), \(V_y\), \(V_x\), \(B_y\), \(B_x\), density, and pressure. The two-panel comparisons are rendered directly from the same saved native fields with a reduced, fixed set of flux contours. Q6 preserves its long outflow-domain aspect ratio.</p>
+    </section>
+
+    <section class="section" id="results">
+      <div class="section-heading"><div><div class="eyebrow">Quantitative diagnostics</div><h2>Widths, topology, and mode evolution</h2></div><p class="section-intro">Each plot uses the study’s frozen analysis or an existing verification report.</p></div>
+      <div class="figure-grid" id="figure-grid"></div>
+    </section>
+
+    <section class="section" id="methods">
+      <div class="section-heading"><div><div class="eyebrow">Reproducibility</div><h2>Numerics and diagnostic definitions</h2></div></div>
+      <div class="methods-grid">
+        <article><h3>Code and fields</h3><p>Athena++ Cartesian adiabatic MHD; HLLD, VL2, second-order reconstruction, constrained transport, double precision, CFL 0.2, MPI/OpenMP. The verified problem generator is <code>lin2021_t1</code>. Uniform resistivity is set by \(\eta_1=0,\eta_2=\eta\); Hall and ambipolar terms are zero. The base state has \(B_0=\rho_0=1,\quad p_0=0.05,\quad \gamma=5/3\).</p></article>
+        <article><h3>Boundaries and seed</h3><p>Active boundaries use Athena++ “outflow” ghost cells, implemented as constant extrapolation. They are not characteristic nonreflecting or diode boundaries. The seed is built from \(A_z\), then differenced onto shared faces, so CT divergence is at roundoff initially. It is a finite single outflow mode and changes the initial force balance.</p></article>
+        <article><h3>Flux reconstruction</h3><p>The in-plane flux function uses \(B_x=\partial_y A_z\) and \(B_y=-\partial_x A_z\). Where native vector potential is unavailable, the existing renderer averages two independent line-integral paths and removes a constant gauge offset. Contours are a topology aid; closed contours and null classification are checked together.</p></article>
+        <article><h3>Widths, rates, and modes</h3><p>Magnetic slope width, reconnecting-field half-amplitude distance, and \(J_z\) HWHM are distinct proxies. A local rate such as \(\eta J_z/(B_0V_A)\) is not by itself onset; valid reconnection requires an identified X-line and flux/topology evolution. Fourier fits are descriptive and can be affected by a changing background and finite initial seed.</p></article>
+        <article><h3>White-noise forcing</h3><p>Q2/Q10 use a post-VL2 full-step Euler–Maruyama kick with \(\Delta(\rho v_i)=\epsilon\rho r_i\sqrt{\Delta t}\), independent counter-based draws by seed, step, global cell, and component. The exact kinetic-energy change is added to total energy. This follows the forcing method of Huang &amp; Bhattacharjee, but their coalescence-driven configuration is not this force-free relaxation problem.</p></article>
+        <article><h3>Provenance</h3><p>The checked current pgen SHA-256 is <code>9826b1cd9f7cfff2f886c71c7c01251e055b8936ee4aefe00345abd2a19f12c8</code>; executable SHA-256 is <code>0d3afc0b97b7ecfcce117eeaba992be74d2b79bd202700deb0ce3bcd96642540</code>. The source tree has no Git commit metadata. Raw simulation snapshots/checkpoints are not included in this site.</p></article>
+      </div>
+      <details class="references"><summary>References</summary><ol>
+        <li>S.-C. Lin, Y.-H. Liu &amp; X. Li, Phys. Plasmas 28, 072109 (2021), <a href="https://doi.org/10.1063/5.0052317">doi:10.1063/5.0052317</a>.</li>
+        <li>Y.-M. Huang &amp; A. Bhattacharjee, Phys. Plasmas 17, 062104 (2010), <a href="https://arxiv.org/abs/1003.5951">arXiv:1003.5951</a>.</li>
+        <li>N. F. Loureiro, A. A. Schekochihin &amp; S. C. Cowley, Phys. Plasmas 14, 100703 (2007), <a href="https://doi.org/10.1063/1.2783986">doi:10.1063/1.2783986</a>.</li>
+      </ol></details>
+    </section>
+
+    <section class="section" id="downloads">
+      <div class="section-heading"><div><div class="eyebrow">Research products</div><h2>Downloads and update path</h2></div></div>
+      <div class="download-grid" id="download-grid"></div>
+      <div class="callout"><strong>Update when a run finishes</strong><p>Update <code>data/runs.json</code>, add verified figures and media under <code>assets/</code>, regenerate the comprehensive report from its TeX source, then run <code>python scripts/check_site.py</code>. No raw Athena++ snapshots or restart files belong in the Pages repository.</p></div>
+      <p class="deployment-state" id="deployment-state"></p>
+    </section>
+  </main>
+  <footer><span>Athena++ thin-sheet tearing study · data cut 19 Dec 2026</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

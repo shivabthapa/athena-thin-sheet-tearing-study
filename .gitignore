@@ -1,0 +1,22 @@
+# Local visual-QA renders and sampled frame caches
+/qa/
+/report/pdf_qc/
+/report/*.aux
+/report/*.log
+/report/*.out
+/report/*.toc
+/report/*.synctex.gz
+/report/compile*.log
+# Python and editor caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+# Temporary render metadata
+*.pid
+*.tmp
+
+# Local-only final visual QA note
+/FINAL_VISUAL_QA_REPORT.md
+# Supplemental inspection-only PNGs
+/assets/figures/*_inspect.png

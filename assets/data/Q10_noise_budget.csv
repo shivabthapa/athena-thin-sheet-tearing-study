@@ -1,0 +1,2 @@
+run,epsilon,seed,duration_t,rank_files,records,draws_per_component,mean_rx,mean_ry,mean_rx2,mean_ry2,mean_rxry,cumulative_logged_deltaE,cumulative_Ito_quadratic_deltaE,initial_total_energy,deltaE_over_E0,Ito_deltaE_over_E0,interpretation
+Q10,0.0001,20261201,50,16,18912,1239000000,-2.6236e-05,1.0816e-05,0.33334442,0.3333404,-7.385e-06,4.56151708665e-08,2.77928069035e-08,9.1614,4.9795e-09,3.0337e-09,Logged total energy increment includes v dot delta-p work; it is not equal to the Ito quadratic term. Both are negligible relative to initial total energy.
