@@ -8,11 +8,11 @@ const cases = {
   Q4:{change:"10% seed",result:"One late island; sheet broadens",state:"Complete"},
   Q5:{change:"Thinner starting sheet",result:"Rapid broadening",state:"Complete"},
   Q6:{change:"4× longer outflow domain",result:"One primary-scale island; no secondary chain",state:"Complete"},
-  Q7:{change:"10× lower resistivity",result:"Partial to t=47.5; no verified chain",state:"Partial"},
-  Q8:{change:"Lower η + 5% seed",result:"Validation only",state:"Validation"},
-  Q9:{change:"2× longer outflow domain",result:"Validation only",state:"Validation"},
+  Q7:{change:"10× lower resistivity",result:"Continuation active; saved output through t=47.50",state:"Partial"},
+  Q8:{change:"Lower η + 5% seed",result:"Production queued; validation only so far",state:"Queued"},
+  Q9:{change:"2× longer outflow domain",result:"Production queued; validation only so far",state:"Queued"},
   Q10:{change:"Q6 + weak white noise",result:"Tracks Q6 broadening",state:"Complete"},
-  Q11:{change:"Thinner starting sheet",result:"Validation only",state:"Validation"}
+  Q11:{change:"Thinner starting sheet",result:"Production queued; validation only so far",state:"Queued"}
 };
 const seeds={Q1:"5% · single mode",Q2:"5% · single mode",Q3:"1%",Q4:"10% · single mode",Q5:"5% · single mode",Q6:"10% · m=1",Q7:"10% · single mode",Q8:"5% · single mode",Q9:"10% · m=1",Q10:"10% · m=1",Q11:"10% · single mode"};
 const noise={Q1:"none",Q2:"ε=10⁻⁴",Q3:"none",Q4:"none",Q5:"none",Q6:"none",Q7:"none",Q8:"none",Q9:"none",Q10:"ε=10⁻⁴",Q11:"none"};

@@ -131,8 +131,8 @@
       "eta": "0.0001 uniform",
       "S": "10,000 nominal",
       "noise": "none",
-      "status": "production stopped at wall limit · native t=47.50; 476 fields",
-      "summary": "Job 11445287 exited Slurm COMPLETED/0:0 after the 24-hour wall-time limit; the native HST and fields stop at t=47.50, short of requested t=50. The finalizer 11417331 remains RUNNING.",
+      "status": "continuation active · saved t=47.50",
+      "summary": "A checkpoint continuation is running. Persisted fields and HST remain through t=47.50; no t=50 result is claimed.",
       "detail": "A final checkpoint is present. Detailed modal/topology diagnostics remain frozen at t=28.8; no Q7 t=50 result is claimed.",
       "color": "#b64f5a",
       "badge": "warning"
@@ -148,8 +148,8 @@
       "eta": "0.0001 uniform",
       "S": "40,000 nominal",
       "noise": "none",
-      "status": "validation passed · t=0.05; production held",
-      "summary": "Validation job 11446273 completed (2 snapshots, t=0–0.05): finite fields, positive density/pressure, uniform η=10⁻⁴, max |div B|=4.51×10⁻¹³, sampled seed 4.993%. Production is held because nominal SP width is 5.12 cells and seed/η change together.",
+      "status": "production queued · validation through t=0.05",
+      "summary": "Production was submitted on the validated 512×2048 grid. Nominal SP half-width is 5.12 cells, so fine-scale tearing/plasmoid interpretation is resolution-limited.",
       "detail": "Validation only; there is no production evolution, tearing measurement, or production movie.",
       "color": "#6e5a91",
       "badge": "held"
@@ -165,8 +165,8 @@
       "eta": "0.001 uniform",
       "S": "8,000 nominal",
       "noise": "none",
-      "status": "validation passed · t=0.05; no production",
-      "summary": "Validation job 11446274 completed at t=0.05 (2 fields, 512×4096), with uniform eta=0.001, sampled seed 0.099859, positive rho/p, and max |div B|=4.58e-13. Production has not been submitted.",
+      "status": "production queued · validation through t=0.05",
+      "summary": "Validated 512×4096 long-domain production is queued; no production fields are available yet.",
       "detail": "The doubled outflow domain preserves the grid spacing. This is validation only, not a tearing or reconnection result.",
       "color": "#21806c",
       "badge": "held"
@@ -199,8 +199,8 @@
       "eta": "0.001 uniform",
       "S": "4,000 nominal",
       "noise": "none",
-      "status": "validation passed · t=0.05; production held",
-      "summary": "Validation job 11446276 completed (2 snapshots, t=0–0.05): finite fields, positive density/pressure, uniform η=0.001, max |div B|=4.39×10⁻¹³, sampled seed 9.917%. Production is held because δ₀ spans only 5.12 cells.",
+      "status": "production queued · validation through t=0.05",
+      "summary": "Production was submitted on the validated 512×2048 grid. Initial δ₀ spans 5.12 cells; fine tearing structures are resolution-limited.",
       "detail": "Validation only; the prescribed mesh is marginal for the initial sheet and no production evolution or movie exists.",
       "color": "#816c49",
       "badge": "held"
