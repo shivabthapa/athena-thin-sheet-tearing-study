@@ -37,7 +37,8 @@ for old in d['media']:
  coverage=f'{n} frames · t=0–{(n-1)/10:g} code units · {s["r_frame_rate"]} display'
  media.append({'run':run,'title':titles[run],
    'src':f'assets/movies/{movie.name}','poster':f'assets/previews/{poster.name}',
-   'coverage':coverage,'note':notes[run],'source':f'assets/movies/{sources[run]}'})
+   'coverage':coverage,'note':notes[run],'source':f'assets/movies/{sources[run]}',
+   'width':int(s['width']),'height':int(s['height'])})
 d['media']=media
 DATA.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\n')
 

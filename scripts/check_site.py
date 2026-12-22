@@ -38,6 +38,9 @@ for group in ('media','figures','downloads'):
             path=obj.get(key)
             if path and not path.startswith(('http://','https://')) and not (ROOT/path).is_file():
                 errors.append(f'missing manifest {group} {key}: {path}')
+for m in d['media']:
+    if not (m.get('width',0)>0 and m.get('height',0)>0):
+        errors.append(f"missing intrinsic video dimensions for {m.get('run')}")
 init={f'Q{i}':f'assets/previews/Q{i}_flux_preview_initial.png' for i in (1,2,4,5,6)}
 init.update({'Q3':'assets/previews/Q3_preview_initial.png','Q7':'assets/previews/Q7_flux_preview_partial_initial.png'})
 for i in (8,9,10,11): init[f'Q{i}']=f'assets/initial/Q{i}_initial.png'

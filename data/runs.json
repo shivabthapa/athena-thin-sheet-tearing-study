@@ -236,7 +236,9 @@
       "poster": "assets/previews/Q1_Jz_Vy_clean.png",
       "coverage": "251 frames · t=0–25 code units · 6/1 display",
       "note": "Native ATHDF render: Jz with reconstructed Az contours beside Vy; fixed scales.",
-      "source": "assets/movies/Q1_thin_sheet_8panel_flux.mp4"
+      "source": "assets/movies/Q1_thin_sheet_8panel_flux.mp4",
+      "width": 1920,
+      "height": 870
     },
     {
       "run": "Q2",
@@ -245,7 +247,9 @@
       "poster": "assets/previews/Q2_Jz_Vy_clean.png",
       "coverage": "251 frames · t=0–25 code units · 6/1 display",
       "note": "Native ATHDF render: Jz with reconstructed Az contours beside Vy; fixed scales.",
-      "source": "assets/movies/Q2_thin_sheet_noise_8panel_flux.mp4"
+      "source": "assets/movies/Q2_thin_sheet_noise_8panel_flux.mp4",
+      "width": 1920,
+      "height": 870
     },
     {
       "run": "Q3",
@@ -254,7 +258,9 @@
       "poster": "assets/previews/Q3_Jz_Vy_clean.png",
       "coverage": "108 frames · t=0–10.7 code units · 6/1 display",
       "note": "Finite valid native-field interval only; later nonfinite state is excluded.",
-      "source": "assets/movies/Q3_driven_SP_8panel.mp4"
+      "source": "assets/movies/Q3_driven_SP_8panel.mp4",
+      "width": 1920,
+      "height": 870
     },
     {
       "run": "Q4",
@@ -263,7 +269,9 @@
       "poster": "assets/previews/Q4_Jz_Vy_clean.png",
       "coverage": "251 frames · t=0–25 code units · 6/1 display",
       "note": "Native ATHDF render: Jz with reconstructed Az contours beside Vy; fixed scales.",
-      "source": "assets/movies/Q4_stronger_seed_8panel_flux.mp4"
+      "source": "assets/movies/Q4_stronger_seed_8panel_flux.mp4",
+      "width": 1920,
+      "height": 870
     },
     {
       "run": "Q5",
@@ -272,7 +280,9 @@
       "poster": "assets/previews/Q5_Jz_Vy_clean.png",
       "coverage": "251 frames · t=0–25 code units · 6/1 display",
       "note": "Native ATHDF render: Jz with reconstructed Az contours beside Vy; fixed scales.",
-      "source": "assets/movies/Q5_thinner_sheet_8panel_flux.mp4"
+      "source": "assets/movies/Q5_thinner_sheet_8panel_flux.mp4",
+      "width": 1920,
+      "height": 870
     },
     {
       "run": "Q6",
@@ -281,7 +291,9 @@
       "poster": "assets/previews/Q6_Jz_Vy_clean.png",
       "coverage": "501 frames · t=0–50 code units · 6/1 display",
       "note": "Full 2×8 domain; stacked panels preserve the physical 4:1 y:x map aspect.",
-      "source": "assets/movies/Q6_large_domain_8panel_flux.mp4"
+      "source": "assets/movies/Q6_large_domain_8panel_flux.mp4",
+      "width": 1920,
+      "height": 1200
     },
     {
       "run": "Q7",
@@ -290,7 +302,9 @@
       "poster": "assets/previews/Q7_Jz_Vy_clean.png",
       "coverage": "476 frames · t=0–47.5 code units · 6/1 display",
       "note": "Partial native-field interval through t=47.5; detailed diagnostics stop at t=28.8. Later frames show strong fine-scale structure and remain numerically unverified, so they are not evidence of a plasmoid chain.",
-      "source": "assets/movies/Q7_low_eta_8panel_flux_partial.mp4"
+      "source": "assets/movies/Q7_low_eta_8panel_flux_partial.mp4",
+      "width": 1920,
+      "height": 870
     },
     {
       "run": "Q10",
@@ -298,7 +312,9 @@
       "src": "assets/movies/Q10_Jz_Vy_clean.mp4",
       "poster": "assets/previews/Q10_Jz_Vy_clean.png",
       "coverage": "201 native frames · t=0–50 code units · 6 fps",
-      "note": "Jz with reconstructed Az contours beside native Vy; stacked equal-aspect maps preserve the 4:1 domain ratio. Fixed scales matched to Q6."
+      "note": "Jz with reconstructed Az contours beside native Vy; stacked equal-aspect maps preserve the 4:1 domain ratio. Fixed scales matched to Q6.",
+      "width": 1920,
+      "height": 1200
     }
   ],
   "figures": [

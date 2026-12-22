@@ -48,7 +48,7 @@ fetch("data/runs.json").then(r=>{if(!r.ok) throw new Error(`HTTP ${r.status}`); 
     const partial=m.run==="Q7"?'<span class="movie-status">PARTIAL</span>':m.run==="Q3"?'<span class="movie-status invalid">INVALID TEST</span>':'';
     return `<article class="movie-card ${featuredCard?`movie-${m.run.toLowerCase()} featured`:"secondary"}">
       <div class="movie-head"><div><div class="movie-kicker">${esc(m.run)} ${partial}</div><h3>${esc(m.run)}</h3><p class="movie-subtitle">${esc(subtitle)}</p></div><a class="movie-download" href="${esc(m.src)}" download aria-label="Download ${esc(m.run)} movie">Download MP4 ↓</a></div>
-      <div class="video-frame"><video controls playsinline preload="metadata" poster="${esc(m.poster)}" aria-label="${esc(m.run)} current density and outflow movie"><source src="${esc(m.src)}" type="video/mp4">Your browser cannot play this MP4. <a href="${esc(m.src)}">Download the movie</a>.</video></div>
+      <div class="video-frame" style="aspect-ratio:${Number(m.width)}/${Number(m.height)}"><video controls playsinline preload="metadata" poster="${esc(m.poster)}" aria-label="${esc(m.run)} current density and outflow movie"><source src="${esc(m.src)}" type="video/mp4">Your browser cannot play this MP4. <a href="${esc(m.src)}">Download the movie</a>.</video></div>
       <p class="movie-takeaway">${esc(takeaway)}</p>
       <p class="video-error" hidden>Playback failed in this browser. Use the MP4 download link.</p>
     </article>`;
