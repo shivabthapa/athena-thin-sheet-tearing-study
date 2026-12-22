@@ -1,18 +1,67 @@
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
-const link=(href,label,cls="")=>`<a class="${cls}" href="${esc(href)}">${esc(label)}</a>`;
-fetch("data/runs.json").then(r=>r.json()).then(d=>{
-  const strip=document.querySelector("#status-strip");
-  strip.innerHTML=d.overall.map(x=>`<span class="status-pill ${x.status==='complete'?'ok':x.status==='running'?'live':'warn'}"><b>${esc(x.label)}:</b> ${esc(x.text)}</span>`).join("");
-  document.querySelector("#run-table tbody").innerHTML=d.runs.map(r=>`<tr><td><a href="#${esc(r.id)}">${esc(r.id)}</a></td><td>${esc(r.name)}<br><small>Parent: ${esc(r.parent)}</small></td><td>${esc(r.domain)}<br>${esc(r.grid)}</td><td>${esc(r.delta0)}</td><td>${esc(r.seed)}</td><td>${esc(r.eta)}</td><td>${esc(r.S)}</td><td><span class="badge ${esc(r.badge)}">${esc(r.status)}</span></td><td>${esc(r.summary)}</td></tr>`).join("");
-  document.querySelector("#finding-grid").innerHTML=d.findings.map(x=>`<article class="finding"><span class="tag">${esc(x.tag)}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></article>`).join("");
-  document.querySelector("#run-jump").innerHTML=d.runs.map(r=>link(`#${r.id}`,r.id)).join("");
-  const init={Q1:"Q1_Jz_Vy_clean.png",Q2:"Q2_Jz_Vy_clean.png",Q3:"Q3_Jz_Vy_clean.png",Q4:"Q4_Jz_Vy_clean.png",Q5:"Q5_Jz_Vy_clean.png",Q6:"Q6_Jz_Vy_clean.png",Q7:"Q7_Jz_Vy_clean.png",Q8:"../initial/Q8_initial.png",Q9:"../initial/Q9_initial.png",Q10:"../initial/Q10_initial.png",Q11:"../initial/Q11_initial.png"};
-  document.querySelector("#run-details").innerHTML=d.runs.map(r=>`<article class="run-card" id="${esc(r.id)}" style="border-left:4px solid ${esc(r.color)}"><div class="run-head"><div><h3>${esc(r.id)} · ${esc(r.name)}</h3><span class="badge ${esc(r.badge)}">${esc(r.status)}</span></div><a href="assets/previews/${esc(init[r.id])}" target="_blank" rel="noopener"><img class="run-preview" loading="lazy" src="assets/previews/${esc(init[r.id])}" alt="${esc(r.id)} initial condition or earliest available field"></a></div><div class="run-meta"><span>Parent: ${esc(r.parent)}</span><span>Domain: ${esc(r.domain)}</span><span>Grid: ${esc(r.grid)}</span><span>δ₀: ${esc(r.delta0)}</span><span>Seed: ${esc(r.seed)}</span><span>η: ${esc(r.eta)}</span><span>Nominal S: ${esc(r.S)}</span><span>Noise: ${esc(r.noise)}</span></div><p><strong>Measured evidence.</strong> ${esc(r.summary)}</p><p><strong>Interpretation and limit.</strong> ${esc(r.detail)}</p></article>`).join("");
-  document.querySelector("#media-grid").innerHTML=d.media.map(m=>`<article class="media-card"><video controls preload="none" poster="${esc(m.poster)}"><source src="${esc(m.src)}" type="video/mp4">Your browser does not support MP4 playback.</video><h3>${esc(m.title)}</h3><p>${esc(m.coverage)} · ${esc(m.note)}</p><div class="media-foot"><span>Native ATHDF fields · synchronized panels</span><span>${link(m.src,"Download comparison movie")}</span></div></article>`).join("");
-  document.querySelector("#figure-grid").innerHTML=d.figures.map(f=>`<article class="figure-card"><a href="${esc(f.src)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(f.src)}" alt="${esc(f.title)}"></a><h3>${esc(f.title)}</h3><p>${esc(f.caption)}</p><p>${link(f.pdf,"Vector PDF")}</p></article>`).join("");
-  document.querySelector("#download-grid").innerHTML=d.downloads.map(x=>`<article class="download-card"><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p>${link(x.href,"Download")}</article>`).join("");
-  document.querySelector("#deployment-state").textContent="Local build is complete. GitHub repository creation and Pages administration are not exposed by the connected GitHub tools in this session; the checked-in deployment guide records the remaining authenticated publishing step. No live URL is claimed.";
-  if(window.MathJax?.typesetPromise) window.MathJax.typesetPromise();
-}).catch(err=>{document.querySelector("#status-strip").textContent="Run manifest unavailable: "+err;});
-const menu=document.querySelector(".menu-toggle"),nav=document.querySelector(".topbar nav");menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});
-document.addEventListener("click",e=>{if(e.target.matches(".figure-card img")){e.preventDefault();const box=document.createElement("div");box.className="lightbox open";box.innerHTML=`<button aria-label="Close">×</button><img alt="${esc(e.target.alt)}" src="${esc(e.target.src)}">`;document.body.append(box);box.addEventListener("click",()=>box.remove());}});
+const esc = s => String(s ?? "").replace(/[&<>\"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const link = (href, label, cls="") => `<a class="${cls}" href="${esc(href)}">${esc(label)}</a>`;
+
+const cases = {
+  Q1:{change:"5% seed baseline",result:"Sheet broadens; no confirmed tearing",state:"Complete"},
+  Q2:{change:"Q1 + weak white noise",result:"Tracks Q1 at global scale",state:"Complete"},
+  Q3:{change:"Driven-boundary test",result:"Invalid test",state:"Invalid"},
+  Q4:{change:"10% seed",result:"One late island; sheet broadens",state:"Complete"},
+  Q5:{change:"Thinner starting sheet",result:"Rapid broadening",state:"Complete"},
+  Q6:{change:"4× longer outflow domain",result:"One primary-scale island; no secondary chain",state:"Complete"},
+  Q7:{change:"10× lower resistivity",result:"Partial to t=47.5; no verified chain",state:"Partial"},
+  Q8:{change:"Lower η + 5% seed",result:"Validation only",state:"Validation"},
+  Q9:{change:"2× longer outflow domain",result:"Validation only",state:"Validation"},
+  Q10:{change:"Q6 + weak white noise",result:"Tracks Q6 broadening",state:"Complete"},
+  Q11:{change:"Thinner starting sheet",result:"Validation only",state:"Validation"}
+};
+const seeds={Q1:"5% · single mode",Q2:"5% · single mode",Q3:"1%",Q4:"10% · single mode",Q5:"5% · single mode",Q6:"10% · m=1",Q7:"10% · single mode",Q8:"5% · single mode",Q9:"10% · m=1",Q10:"10% · m=1",Q11:"10% · single mode"};
+const noise={Q1:"none",Q2:"ε=10⁻⁴",Q3:"none",Q4:"none",Q5:"none",Q6:"none",Q7:"none",Q8:"none",Q9:"none",Q10:"ε=10⁻⁴",Q11:"none"};
+const movieNotes = {
+  Q1:["5% magnetic seed · uniform η","The sheet broadens as peak current falls."],
+  Q2:["Q1 with weak continuous noise","Global evolution remains close to Q1."],
+  Q3:["Driven-boundary test · invalid","Only the finite, physically valid interval is shown."],
+  Q4:["10% magnetic seed","A late closed-flux island grows while the sheet broadens."],
+  Q5:["Thinner initial sheet","The initially sharp sheet broadens rapidly."],
+  Q6:["Four-times-longer outflow domain","One late primary-scale island; no confirmed secondary chain."],
+  Q7:["Lower resistivity · partial record","Available output does not establish a resolved plasmoid chain."],
+  Q10:["Q6 setup with weak continuous noise","Width and current histories closely track Q6."]
+};
+const chosenFigures = [
+  {src:"assets/figures/Q1_Q4_Q5_histories.png",pdf:"assets/figures/Q1_Q4_Q5_histories.pdf",title:"Seed strength and sheet width",caption:"The free sheet broadens across both perturbation strengths."},
+  {src:"assets/figures/Q6_Q10_width_current_flow.png",pdf:"assets/figures/Q6_Q10_width_current_flow.pdf",title:"Q6 and Q10 evolution",caption:"Weak noise leaves global broadening and current decay nearly unchanged."},
+  {src:"assets/figures/Q6_Q10_mode_topology.png",pdf:"assets/figures/Q6_Q10_mode_topology.pdf",title:"Mode and island evidence",caption:"A primary-scale closed-flux region appears; no secondary chain is validated."},
+  {src:"assets/figures/mode_and_sheet_histories.png",pdf:"assets/figures/mode_and_sheet_histories.pdf",title:"Lower-resistivity case",caption:"Q7 mode and width diagnostics are limited to the analyzed interval."}
+];
+
+fetch("data/runs.json").then(r=>{if(!r.ok) throw new Error(`HTTP ${r.status}`); return r.json();}).then(d=>{
+  const body=document.querySelector("#run-table tbody");
+  body.innerHTML=d.runs.map(r=>{
+    const c=cases[r.id],stateClass=c.state.toLowerCase().replaceAll(" ","-");
+    return `<tr><th scope="row"><span class="run-mark ${esc(r.id)}"></span>${esc(r.id)}</th><td>${esc(c.change)}</td><td>${esc(r.delta0)}</td><td>${esc(r.eta)}</td><td>${esc(seeds[r.id]||r.seed)}</td><td>${esc(noise[r.id]||"none")}</td><td>${esc(String(r.S).split(" ")[0])}</td><td><span class="result-state ${stateClass}">${esc(c.state)}</span><span class="result-copy">${esc(c.result)}</span></td></tr>`;
+  }).join("");
+
+  const featureIds=["Q6","Q7","Q10"];
+  const featured=d.media.filter(m=>featureIds.includes(m.run)).sort((a,b)=>featureIds.indexOf(a.run)-featureIds.indexOf(b.run));
+  const secondary=d.media.filter(m=>!featureIds.includes(m.run));
+  const renderMovie=(m, featuredCard=false)=>{
+    const [subtitle,takeaway]=movieNotes[m.run]||[m.run,"Simulation movie"];
+    const partial=m.run==="Q7"?'<span class="movie-status">PARTIAL</span>':m.run==="Q3"?'<span class="movie-status invalid">INVALID TEST</span>':'';
+    return `<article class="movie-card ${featuredCard?`movie-${m.run.toLowerCase()} featured`:"secondary"}">
+      <div class="movie-head"><div><div class="movie-kicker">${esc(m.run)} ${partial}</div><h3>${esc(m.run)}</h3><p class="movie-subtitle">${esc(subtitle)}</p></div><a class="movie-download" href="${esc(m.src)}" download aria-label="Download ${esc(m.run)} movie">Download MP4 ↓</a></div>
+      <div class="video-frame"><video controls playsinline preload="metadata" poster="${esc(m.poster)}" aria-label="${esc(m.run)} current density and outflow movie"><source src="${esc(m.src)}" type="video/mp4">Your browser cannot play this MP4. <a href="${esc(m.src)}">Download the movie</a>.</video></div>
+      <p class="movie-takeaway">${esc(takeaway)}</p>
+      <p class="video-error" hidden>Playback failed in this browser. Use the MP4 download link.</p>
+    </article>`;
+  };
+  document.querySelector("#featured-movies").innerHTML=featured.map(m=>renderMovie(m,true)).join("");
+  document.querySelector("#secondary-movies").innerHTML=`<div class="secondary-head"><h3>Other runs</h3><span>Q1–Q5</span></div><div class="secondary-grid">${secondary.map(m=>renderMovie(m,false)).join("")}</div>`;
+  document.querySelectorAll("video").forEach(v=>v.addEventListener("error",()=>{const msg=v.closest(".movie-card")?.querySelector(".video-error"); if(msg) msg.hidden=false;}));
+
+  document.querySelector("#result-grid").innerHTML=chosenFigures.map(f=>`<article class="result-card"><a class="result-image" href="${esc(f.src)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(f.src)}" alt="${esc(f.title)}"></a><div class="result-caption"><h3>${esc(f.title)}</h3><p>${esc(f.caption)}</p><a href="${esc(f.pdf)}">Vector PDF ↗</a></div></article>`).join("");
+}).catch(err=>{
+  document.querySelector("#run-table tbody").innerHTML=`<tr><td colspan="8">Experiment summary could not load (${esc(err.message)}).</td></tr>`;
+});
+
+const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector(".topbar nav");
+toggle.addEventListener("click",()=>{const opened=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(opened));});
+nav.addEventListener("click",e=>{if(e.target.closest("a")){nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");}});
