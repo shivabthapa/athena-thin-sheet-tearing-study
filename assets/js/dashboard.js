@@ -27,10 +27,10 @@ const movieNotes = {
   Q10:["Q6 setup with weak continuous noise","Width and current histories closely track Q6."]
 };
 const chosenFigures = [
-  {src:"assets/figures/Q1_Q4_Q5_histories.png",pdf:"assets/figures/Q1_Q4_Q5_histories.pdf",title:"Seed strength and sheet width",caption:"The free sheet broadens across both perturbation strengths."},
-  {src:"assets/figures/Q6_Q10_width_current_flow.png",pdf:"assets/figures/Q6_Q10_width_current_flow.pdf",title:"Q6 and Q10 evolution",caption:"Weak noise leaves global broadening and current decay nearly unchanged."},
-  {src:"assets/figures/Q6_Q10_mode_topology.png",pdf:"assets/figures/Q6_Q10_mode_topology.pdf",title:"Mode and island evidence",caption:"A primary-scale closed-flux region appears; no secondary chain is validated."},
-  {src:"assets/figures/mode_and_sheet_histories.png",pdf:"assets/figures/mode_and_sheet_histories.pdf",title:"Lower-resistivity case",caption:"Q7 mode and width diagnostics are limited to the analyzed interval."}
+  {src:"assets/figures/web_seed_comparison.png",pdf:"assets/figures/web_seed_comparison.pdf",title:"Seed strength and sheet evolution",caption:"The free sheet broadens across both seed strengths."},
+  {src:"assets/figures/web_noise_comparison.png",pdf:"assets/figures/web_noise_comparison.pdf",title:"Q6 and weak-noise Q10",caption:"Weak noise leaves global broadening and current decay nearly unchanged."},
+  {src:"assets/figures/web_mode_island.png",pdf:"assets/figures/web_mode_island.pdf",title:"Mode and island evolution",caption:"One primary-scale closed-flux structure; no secondary chain is validated."},
+  {src:"assets/figures/web_low_resistivity.png",pdf:"assets/figures/web_low_resistivity.pdf",title:"Baseline and lower resistivity",caption:"Q7’s plotted width and current history are analyzed through t = 28.8."}
 ];
 
 fetch("data/runs.json").then(r=>{if(!r.ok) throw new Error(`HTTP ${r.status}`); return r.json();}).then(d=>{

@@ -48,8 +48,12 @@ if not csvpath.is_file(): errors.append('missing assets/data/run_matrix.csv')
 else:
     rows=list(csv.DictReader(csvpath.open(encoding='utf-8')))
     if [r['run'] for r in rows] != [r['id'] for r in d['runs']]: errors.append('CSV run matrix does not match JSON manifest order/content')
-for rel in ('assets/css/site.css','assets/js/dashboard.js','assets/reports/Q1_Q7_THIN_SHEET_RECONNECTION_RESEARCH.pdf'):
+for rel in ('assets/css/site.css','assets/js/dashboard.js','assets/favicon.svg','assets/reports/Q1_Q7_THIN_SHEET_RECONNECTION_RESEARCH.pdf'):
     if not (ROOT/rel).is_file() or (ROOT/rel).stat().st_size==0: errors.append(f'missing/empty required asset: {rel}')
+for stem in ('web_seed_comparison','web_noise_comparison','web_mode_island','web_low_resistivity'):
+    for ext in ('png','pdf'):
+        rel=f'assets/figures/{stem}.{ext}'
+        if not (ROOT/rel).is_file() or (ROOT/rel).stat().st_size==0: errors.append(f'missing/empty selected plot: {rel}')
 if errors:
     print('\n'.join('FAIL: '+e for e in errors)); sys.exit(1)
 print(f'PASS: {len(parser.links)} static references; {len(d["runs"])} runs; {len(d["media"])} movies; {len(d["figures"])} figures; matrix CSV consistent.')
