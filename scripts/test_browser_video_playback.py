@@ -11,6 +11,7 @@ nonzero time. Results and desktop/mobile screenshots are written under qa/.
 from __future__ import annotations
 import asyncio, json, os, csv
 import math
+import urllib.request
 from pathlib import Path
 from playwright.async_api import async_playwright
 
@@ -75,6 +76,13 @@ async def main():
                 raise
             finally:
                 await handle.evaluate("el=>el.remove()")
+        result["rangeChecks"]=[]
+        for name in all_files:
+            req=urllib.request.Request(BASE+"assets/movies/"+name,headers={"Range":"bytes=0-1023","User-Agent":"thin-sheet-browser-audit"})
+            with urllib.request.urlopen(req,timeout=30) as response:
+                status=response.status; ctype=response.headers.get("Content-Type",""); cr=response.headers.get("Content-Range",""); ar=response.headers.get("Accept-Ranges",""); response.read(1)
+            passed=status==206 and ctype.split(";")[0]=="video/mp4" and cr.startswith("bytes 0-1023/")
+            result["rangeChecks"].append({"file":name,"status":status,"contentType":ctype,"contentRange":cr,"acceptRanges":ar,"passed":passed})
         mobile=await browser.new_page(viewport={"width":390,"height":844},device_scale_factor=1,is_mobile=True,has_touch=True)
         await mobile.goto(BASE,wait_until="networkidle",timeout=90000)
         await mobile.screenshot(path=str(OUT/"redesign_mobile_top.png"),full_page=False)
@@ -82,7 +90,7 @@ async def main():
         await mobile.screenshot(path=str(OUT/"redesign_mobile_movies.png"),full_page=False)
         result["mobile"]={"width":390,"documentWidth":await mobile.evaluate("document.documentElement.scrollWidth"),"viewportWidth":390,"overflow":await mobile.evaluate("document.documentElement.scrollWidth>innerWidth")}
         await browser.close()
-    result["passed"]=len(result["movies"])==8 and all(m["passed"] for m in result["movies"]) and len(result["publishedAssets"])==14 and all(m["passed"] for m in result["publishedAssets"]) and not result["httpErrors"] and not result["pageErrors"]
+    result["passed"]=len(result["movies"])==8 and all(m["passed"] for m in result["movies"]) and len(result["publishedAssets"])==14 and all(m["passed"] for m in result["publishedAssets"]) and len(result["rangeChecks"])==22 and all(x["passed"] for x in result["rangeChecks"]) and not result["httpErrors"] and not result["pageErrors"]
     (OUT/"browser_video_playback_report.json").write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps(result,indent=2))
     if not result["passed"]: raise SystemExit(1)
