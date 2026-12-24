@@ -1,5 +1,5 @@
 {
-  "evidence_cut": "2026-12-23; Q8/Q9/Q11 native production verified through t=50; Q7 continuation still active",
+  "evidence_cut": "2026-12-23; Q8/Q9/Q11 native production verified through t=50; Q7 continuation stopped without a later saved state",
   "overall": [
     {
       "label": "Q1–Q6 production",
@@ -8,8 +8,8 @@
     },
     {
       "label": "Q7 production",
-      "status": "incomplete; continuation active",
-      "text": "Persisted fields and HST remain through t=47.50; the active continuation advances near t=47.517 at a severe local CFL limit. No t=50 result is claimed."
+      "status": "incomplete; continuation stopped at t=47.50",
+      "text": "Persisted fields and HST remain through t=47.50; the continuation stopped cleanly at its time limit without writing beyond t=47.50; the finalizer remains waiting. No t=50 result is claimed."
     },
     {
       "label": "Q8–Q11 follow-ups",
@@ -131,8 +131,8 @@
       "eta": "0.0001 uniform",
       "S": "10,000 nominal",
       "noise": "none",
-      "status": "continuation active · persisted through t=47.50",
-      "summary": "The continuation remains active but advances only to about t=47.517 at tiny CFL steps. Saved fields end at t=47.50; late backflow and a depleted-density/high-field region compromise fine-scale interpretation.",
+      "status": "continuation stopped · persisted through t=47.50",
+      "summary": "The continuation ended cleanly at its time limit; the saved record remains at t=47.50 after tiny CFL steps. Saved fields end at t=47.50; late backflow and a depleted-density/high-field region compromise fine-scale interpretation.",
       "detail": "The finalizer is still waiting for t=50. The saved low-density cell is interior; pressure-floor cells lie mainly near the lower-y boundary. No robust late closed island is confirmed.",
       "color": "#b64f5a",
       "badge": "warning"
