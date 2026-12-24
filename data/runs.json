@@ -1,5 +1,5 @@
 {
-  "evidence_cut": "2026-12-21 scheduler/native output refresh; Q10 production analysis completed",
+  "evidence_cut": "2026-12-23; Q8/Q9/Q11 native production verified through t=50; Q7 continuation still active",
   "overall": [
     {
       "label": "Q1–Q6 production",
@@ -8,13 +8,13 @@
     },
     {
       "label": "Q7 production",
-      "status": "stopped short",
-      "text": "Q7 job 11445287 exited 0 after hitting the 24-hour wall limit at native t=47.50 (476 fields), below target t=50; finalizer 11417331 remains RUNNING."
+      "status": "incomplete; continuation active",
+      "text": "Persisted fields and HST remain through t=47.50; the active continuation advances near t=47.517 at a severe local CFL limit. No t=50 result is claimed."
     },
     {
       "label": "Q8–Q11 follow-ups",
-      "status": "mixed",
-      "text": "Q8/Q9/Q11 have validation-only outputs; Q8/Q11 production held for resolution and Q9 production not submitted. Q10 production 11446368 completed through t=50; native comparison against Q6 is complete."
+      "status": "Q8/Q9/Q10/Q11 complete",
+      "text": "Q8, Q9, Q10, and Q11 production histories are complete through t=50. Q8 and Q11 have important grid-resolution limitations; Q7 remains incomplete."
     }
   ],
   "runs": [
@@ -131,9 +131,9 @@
       "eta": "0.0001 uniform",
       "S": "10,000 nominal",
       "noise": "none",
-      "status": "continuation active · saved t=47.50",
-      "summary": "A checkpoint continuation is running. Persisted fields and HST remain through t=47.50; no t=50 result is claimed.",
-      "detail": "A final checkpoint is present. Detailed modal/topology diagnostics remain frozen at t=28.8; no Q7 t=50 result is claimed.",
+      "status": "continuation active · persisted through t=47.50",
+      "summary": "The continuation remains active but advances only to about t=47.517 at tiny CFL steps. Saved fields end at t=47.50; late backflow and a depleted-density/high-field region compromise fine-scale interpretation.",
+      "detail": "The finalizer is still waiting for t=50. The saved low-density cell is interior; pressure-floor cells lie mainly near the lower-y boundary. No robust late closed island is confirmed.",
       "color": "#b64f5a",
       "badge": "warning"
     },
@@ -148,11 +148,11 @@
       "eta": "0.0001 uniform",
       "S": "40,000 nominal",
       "noise": "none",
-      "status": "production queued · validation through t=0.05",
-      "summary": "Production was submitted on the validated 512×2048 grid. Nominal SP half-width is 5.12 cells, so fine-scale tearing/plasmoid interpretation is resolution-limited.",
-      "detail": "Validation only; there is no production evolution, tearing measurement, or production movie.",
+      "status": "complete · t=50; 201 fields",
+      "summary": "One growing primary-scale closed-flux island is sampled, but the global sheet broadens. A late current concentration reaches only 2.5 cells HWHM and is unresolved; no secondary chain or sustained Sweet–Parker exhaust is established.",
+      "detail": "Q8 changes both η and seed strength (5%); it is not an isolated resistivity test. Nominal Sweet–Parker half-width is about 5.12 cells on the prescribed grid.",
       "color": "#6e5a91",
-      "badge": "held"
+      "badge": "complete"
     },
     {
       "id": "Q9",
@@ -165,11 +165,11 @@
       "eta": "0.001 uniform",
       "S": "8,000 nominal",
       "noise": "none",
-      "status": "production queued · validation through t=0.05",
-      "summary": "Validated 512×4096 long-domain production is queued; no production fields are available yet.",
-      "detail": "The doubled outflow domain preserves the grid spacing. This is validation only, not a tearing or reconnection result.",
+      "status": "complete · t=50; 201 fields",
+      "summary": "The doubled outflow domain preserves grid spacing. The sheet broadens and peak current falls; the only sampled topology candidate is one cell wide and absent by t=50. No validated Sweet–Parker exhaust or secondary chain.",
+      "detail": "Lengths near the full half-domain are censored proxies, not measured local diffusion-region lengths.",
       "color": "#21806c",
-      "badge": "held"
+      "badge": "complete"
     },
     {
       "id": "Q10",
@@ -199,11 +199,11 @@
       "eta": "0.001 uniform",
       "S": "4,000 nominal",
       "noise": "none",
-      "status": "production queued · validation through t=0.05",
-      "summary": "Production was submitted on the validated 512×2048 grid. Initial δ₀ spans 5.12 cells; fine tearing structures are resolution-limited.",
-      "detail": "Validation only; the prescribed mesh is marginal for the initial sheet and no production evolution or movie exists.",
+      "status": "complete · t=50; 201 fields",
+      "summary": "Starting from δ₀=0.02, the global sheet broadens and peak current falls. One primary-scale closed-flux structure appears late; no secondary chain or sustained Sweet–Parker layer is established.",
+      "detail": "The initial half-thickness spans 5.12 cells on the unchanged Q6 mesh, so early fine-scale claims are resolution-limited.",
       "color": "#816c49",
-      "badge": "held"
+      "badge": "complete"
     }
   ],
   "findings": [
@@ -223,9 +223,9 @@
       "text": "Q6 fails simultaneous SP scaling checks; Q7 has one analyzed dominant island and a few-cell current-width proxy, not a resolved chain."
     },
     {
-      "tag": "MIXED STATUS · Q8–Q11",
-      "title": "Only Q10 has full follow-up production data",
-      "text": "Q8, Q9 and Q11 remain validation-only; Q8/Q11 were held for marginal resolution and Q9 production was not submitted. Q10 completed through t=50 and closely tracks Q6 broadening, with no validated secondary island chain."
+      "tag": "OBSERVED · Q8–Q11",
+      "title": "Completed runs broaden; no secondary chain is established",
+      "text": "Q8 has a late unresolved current concentration and one primary-scale island; Q9 broadens without a resolved island; Q11 broadens and develops one late primary-scale island. Q10 remains close to Q6. Q7 is still incomplete."
     }
   ],
   "media": [
@@ -300,8 +300,8 @@
       "title": "Q7 · available native interval",
       "src": "assets/movies/Q7_Jz_Vy_clean.mp4",
       "poster": "assets/previews/Q7_Jz_Vy_clean.png",
-      "coverage": "476 frames · t=0–47.5 code units · 6/1 display",
-      "note": "Partial native-field interval through t=47.5; detailed diagnostics stop at t=28.8. Later frames show strong fine-scale structure and remain numerically unverified, so they are not evidence of a plasmoid chain.",
+      "coverage": "476 native fields · t=0–47.5 · continuation incomplete",
+      "note": "Partial native-field interval. Late data are numerically compromised; no t=50 result is claimed.",
       "source": "assets/movies/Q7_low_eta_8panel_flux_partial.mp4",
       "width": 1920,
       "height": 870
@@ -315,6 +315,48 @@
       "note": "Jz with reconstructed Az contours beside native Vy; stacked equal-aspect maps preserve the 4:1 domain ratio. Fixed scales matched to Q6.",
       "width": 1920,
       "height": 1200
+    },
+    {
+      "run": "Q8",
+      "title": "Q8 · lower η, half-strength seed",
+      "src": "assets/movies/Q8_Jz_Vy_clean.mp4",
+      "poster": "assets/previews/Q8_t00.00.png",
+      "coverage": "201 frames · t=0–50 code units · full domain",
+      "note": "Current density with flux contours beside outflow velocity; fixed scales, equal-aspect maps.",
+      "width": 1472,
+      "height": 920
+    },
+    {
+      "run": "Q9",
+      "title": "Q9 · doubled outflow domain",
+      "src": "assets/movies/Q9_Jz_Vy_clean.mp4",
+      "poster": "assets/previews/Q9_t00.00.png",
+      "coverage": "201 frames · t=0–50 code units · full 2×16 domain",
+      "note": "Full domain at its physical aspect ratio; a central crop is available below.",
+      "width": 1472,
+      "height": 506,
+      "variant": "Full domain"
+    },
+    {
+      "run": "Q9",
+      "title": "Q9 · central-region view",
+      "src": "assets/movies/Q9_Jz_Vy_clean_central.mp4",
+      "poster": "assets/previews/Q9_central_t00.00.png",
+      "coverage": "201 frames · t=0–50 code units · central y=4–12",
+      "note": "Central crop with original full-domain coordinates.",
+      "width": 1472,
+      "height": 920,
+      "variant": "Central y = 4–12"
+    },
+    {
+      "run": "Q11",
+      "title": "Q11 · half-thickness initial sheet",
+      "src": "assets/movies/Q11_Jz_Vy_clean.mp4",
+      "poster": "assets/previews/Q11_t00.00.png",
+      "coverage": "201 frames · t=0–50 code units · full domain",
+      "note": "Current density with flux contours beside outflow velocity; fixed scales, equal-aspect maps.",
+      "width": 1472,
+      "height": 920
     }
   ],
   "figures": [
@@ -393,9 +435,9 @@
   ],
   "downloads": [
     {
-      "title": "Comprehensive Q1–Q7 research report",
-      "href": "assets/reports/Q1_Q7_THIN_SHEET_RECONNECTION_RESEARCH.pdf",
-      "description": "Twelve-page evidence-led synthesis; Q7 and follow-up status are explicitly time-stamped."
+      "title": "Complete Q1–Q11 research report",
+      "href": "assets/reports/Q1_Q11_THIN_SHEET_RECONNECTION_RESEARCH.pdf",
+      "description": "Validated configurations, methods, diagnostics, and run-by-run interpretation."
     },
     {
       "title": "Original Q1/Q2/Q3 report",
@@ -439,42 +481,13 @@
     },
     {
       "title": "Research report LaTeX source",
-      "href": "assets/reports/Q1_Q7_THIN_SHEET_RECONNECTION_RESEARCH.tex",
-      "description": "Source used to build the standalone 12-page PDF."
+      "href": "report/Q1_Q11_THIN_SHEET_RECONNECTION_RESEARCH.tex",
+      "description": "Source for the complete Q1–Q11 report."
     },
     {
       "title": "Movie frame/decode verification",
       "href": "assets/data/MOVIE_VERIFICATION.csv",
       "description": "Frame counts, sampled simulation times, dimensions, and full-stream FFmpeg decode for all 21 primary and retained Q1–Q7 clips."
-    },
-    {
-      "title": "Q8–Q11 initial-condition and validation summary",
-      "href": "assets/data/Q8_Q11_preflight.csv",
-      "description": "Sampled perturbation amplitude, divergence, grid resolution, and target-layer cell count."
-    },
-    {
-      "title": "Q8–Q11 validation results (with production state)",
-      "href": "assets/data/Q8_Q11_validation_summary.csv"
-    },
-    {
-      "title": "Athena++ source/build hashes",
-      "href": "assets/data/source_hashes.txt",
-      "description": "SHA-256 provenance for the pgen source, executable, reference deck, and derived inputs."
-    },
-    {
-      "title": "Q8–Q11 input SHA-256",
-      "href": "assets/data/Q8_Q11_input_sha256.txt",
-      "description": "Checksums for all four production input decks; validation inputs are listed in the source directory."
-    },
-    {
-      "title": "Static-site asset manifest",
-      "href": "ASSET_MANIFEST.csv",
-      "description": "Relative asset names, byte sizes, and SHA-256 checksums for the local dashboard build."
-    },
-    {
-      "title": "Q8–Q11 job and validation status",
-      "href": "assets/data/Q8_Q11_submission_status.md",
-      "description": "Current validation, production, scheduler state, and resolution-based hold decisions."
     },
     {
       "title": "Q6/Q10 native diagnostic time series",
@@ -490,6 +503,26 @@
       "title": "Q10 forcing budget summary",
       "href": "assets/data/Q10_noise_budget.csv",
       "description": "Aggregated stochastic forcing moments and cumulative logged energy terms from all rank-local diagnostics."
+    },
+    {
+      "title": "Q8–Q9–Q11 compact results",
+      "href": "assets/data/Q8_Q9_Q11_summary.csv",
+      "description": "Endpoint, extrema, flow-proxy and topology summary for completed native runs."
+    },
+    {
+      "title": "Q8–Q9–Q11 time histories",
+      "href": "assets/data/Q8_Q9_Q11_timeseries.csv",
+      "description": "Reduced native-field diagnostics at saved times; length and Lundquist values are labelled as geometry proxies where censored."
+    },
+    {
+      "title": "Corrected outflow modes",
+      "href": "assets/data/Q6_Q8_Q9_Q10_Q11_outflow_modes.csv",
+      "description": "Az and Bx Fourier amplitudes sampled along y at fixed x near the sheet center."
+    },
+    {
+      "title": "Descriptive mode fits",
+      "href": "assets/data/Q6_Q8_Q9_Q10_Q11_mode_growth_fits.csv",
+      "description": "Fixed-window log slopes for description only; not tearing eigenvalues."
     }
   ]
 }

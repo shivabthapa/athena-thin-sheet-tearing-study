@@ -21,3 +21,7 @@ Q7,clean_comparison,Q7_Jz_Vy_clean.mp4,476,79.333333,1920,870,6/1,26303397,PASS 
 Q7,legacy_side_by_side,Q7_Jz_Vy_side_by_side.mp4,215,35.833333,1040,492,6/1,2410777,PASS full-stream decode
 Q7,legacy_8panel,Q7_low_eta_8panel_flux_partial.mp4,215,35.834635,1296,1890,6/1,10159244,PASS full-stream decode
 Q10,clean_comparison,Q10_Jz_Vy_clean.mp4,201,33.5,1920,1200,6/1,10998430,PASS full-stream decode; native coverage t=0–50
+Q8,full_domain,Q8_Jz_Vy_clean.mp4,201,25.125000,1472,920,8/1,12272632,PASS full-stream FFmpeg decode; H.264/yuv420p
+Q9,full_domain,Q9_Jz_Vy_clean.mp4,201,25.125000,1472,506,8/1,7306731,PASS full-stream FFmpeg decode; H.264/yuv420p
+Q9,central_region,Q9_Jz_Vy_clean_central.mp4,201,25.125000,1472,920,8/1,10247390,PASS full-stream FFmpeg decode; H.264/yuv420p
+Q11,full_domain,Q11_Jz_Vy_clean.mp4,201,25.125000,1472,920,8/1,12293408,PASS full-stream FFmpeg decode; H.264/yuv420p
